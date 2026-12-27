@@ -24,6 +24,36 @@
 
 ---
 
+## 实机与核心界面展示
+
+### 1. 松果 CAM 真机实拍（2.4 寸中文屏保 · 四向滑动解锁 · 一键呼叫家长）
+
+<div align="center">
+  <img src="docs/images/hw_real_device.jpg" alt="松果 CAM 真机实拍：2.4 寸中文屏保与一键呼叫家长" width="82%" />
+  <p><sub>松果 CAM 实体运行实拍：实时显示时钟、天气、布防状态、NPU 帧率与底部「一键呼叫家长」触控按钮</sub></p>
+</div>
+
+### 2. Web 管理后台核心页面（实机 1920×1080 截屏）
+
+| 我的家 · 实时监控看板（47.6 FPS / 40.4°C） | 门口看护 · 倒挂 180° 翻转 & H.264 有声录像 |
+| :---: | :---: |
+| <img src="docs/images/web_dashboard.png" alt="我的家仪表盘" width="100%" /> | <img src="docs/images/web_doorguard.png" alt="门口看护" width="100%" /> |
+
+| 家庭 AI 助理（Agent CPM · 三栏工作区） | 文档与快递 OCR 扫描（MiniCPM-OCR） |
+| :---: | :---: |
+| <img src="docs/images/web_agent.png" alt="家庭 AI 助理" width="100%" /> | <img src="docs/images/web_ocr.png" alt="文档扫描 OCR" width="100%" /> |
+
+| 文件管理 · 三介质筛选与独立密码锁 | 模型接口聚合（OpenAI 兼容多模型源） |
+| :---: | :---: |
+| <img src="docs/images/web_files.png" alt="文件管理与密码锁" width="100%" /> | <img src="docs/images/web_sources.png" alt="模型接口聚合" width="100%" /> |
+
+<div align="center">
+  <img src="docs/images/web_system.png" alt="系统设置 · 6 栏全宽配置与屏幕电源管理" width="82%" />
+  <p><sub>系统设置：常规信息 / 网络与连接（WiFi·Tailscale扫码·蓝牙） / 存储配置 / 通知与规则 / 屏幕与电源 / 运行日志</sub></p>
+</div>
+
+---
+
 ## 系统架构
 
 ```mermaid

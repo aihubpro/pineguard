@@ -20,7 +20,37 @@
 
 **Naodu Hub (PineGuard)** is an open-source, 24/7 low-power AI doorway security hub and home LAN control server built on **OpenBMB PineCAM (Sipeed MaixCAM2 / AX630C)** and the **MiniCPM multimodal model family**.
 
-It combines edge NPU vision (`YOLO11n` at **43.1 FPS**), cloud multimodal reasoning (**MiniCPM-V / MiniCPM-OCR / MiniCPM5 / VoxCPM2**), a 2.4-inch touchscreen UI, a zero-build responsive **Web Admin Console**, a native **Flutter Android App**, and an optional **Windows PC Control Agent** — all self-hosted with zero cloud subscription fees.
+It combines edge NPU vision (`YOLO11n` at **43.1–47.6 FPS**), cloud multimodal reasoning (**MiniCPM-V / MiniCPM-OCR / MiniCPM5 / VoxCPM2**), a 2.4-inch touchscreen UI, a zero-build responsive **Web Admin Console**, a native **Flutter Android App**, and an optional **Windows PC Control Agent** — all self-hosted with zero cloud subscription fees.
+
+---
+
+## Real Hardware & UI Showcase
+
+### 1. PineCAM Real Device Photo (2.4-inch Screensaver · 4-Way Swipe Unlock · 1-Tap Call)
+
+<div align="center">
+  <img src="docs/images/hw_real_device.jpg" alt="PineCAM Real Device Running Naodu Hub Screensaver" width="82%" />
+  <p><sub>Real PineCAM hardware running Naodu Hub: live clock, weather, armed status, NPU FPS, and bottom One-Tap Call button</sub></p>
+</div>
+
+### 2. Web Admin Console Screenshots (Captured Live from PineCAM)
+
+| Home Dashboard (47.6 FPS / 40.4°C / 34% RAM) | DoorGuard (180° HW Flip · H.264 Recording · Intercom) |
+| :---: | :---: |
+| <img src="docs/images/web_dashboard.png" alt="Home Dashboard" width="100%" /> | <img src="docs/images/web_doorguard.png" alt="DoorGuard" width="100%" /> |
+
+| Home AI Assistant (Agent CPM · 3-Column Workspace) | Document & Parcel OCR (MiniCPM-OCR) |
+| :---: | :---: |
+| <img src="docs/images/web_agent.png" alt="AI Assistant" width="100%" /> | <img src="docs/images/web_ocr.png" alt="OCR Scanner" width="100%" /> |
+
+| File Manager (eMMC / SD / NAS & Password Lock) | Model Hub (OpenAI-Compatible Providers) |
+| :---: | :---: |
+| <img src="docs/images/web_files.png" alt="File Manager" width="100%" /> | <img src="docs/images/web_sources.png" alt="Model Hub" width="100%" /> |
+
+<div align="center">
+  <img src="docs/images/web_system.png" alt="System Settings · 6-Tab Full-Width Layout" width="82%" />
+  <p><sub>6-Tab System Settings: General · Network &amp; Connections (WiFi / Tailscale QR / Bluetooth) · Storage · Notifications · Screen &amp; Power · Live Logs</sub></p>
+</div>
 
 ---
 
