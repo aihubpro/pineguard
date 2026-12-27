@@ -25,6 +25,7 @@ DEFAULT_CONFIG: Dict[str, Any] = {
     "mic_gain": 65,          # 0-100 hardware ADC mic gain
     "screen_mode": "normal",  # normal | screensaver | off
     "screen_brightness": 60,  # 0-100 LCD backlight percent
+    "camera_flip": False,     # False = 正向安装, True = 倒挂 180° 翻转
     "armed": True,
     "modules": {
         "doorguard": True,

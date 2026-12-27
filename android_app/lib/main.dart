@@ -801,6 +801,16 @@ class _DoorGuardTabState extends State<DoorGuardTab> {
                 icon: Icon(_previewOn ? Icons.stop : Icons.play_arrow, size: 18),
                 label: Text(_previewOn ? '关闭预览' : '实时预览'),
               ),
+              OutlinedButton.icon(
+                onPressed: () async {
+                  final next = _health['camera_flip'] != true;
+                  final r = await widget.client.putJson('/api/v1/camera/flip', {'camera_flip': next});
+                  _snack(r['message']?.toString() ?? (next ? '已切换为倒挂 180°' : '已恢复正向'));
+                  _load();
+                },
+                icon: const Icon(Icons.screen_rotation, size: 18),
+                label: Text(_health['camera_flip'] == true ? '倒挂 180°' : '正向'),
+              ),
               FilledButton.tonalIcon(
                 onPressed: () async {
                   final r = await widget.client.postJson('/api/v1/camera/snapshot');

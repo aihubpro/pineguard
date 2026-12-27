@@ -264,6 +264,7 @@ def make_handler(ctx: PineGuardContext):
                         "speaker_volume": int(cfg.get("speaker_volume", 75)),
                         "mic_gain": int(cfg.get("mic_gain", 65)),
                         "screen_mode": cfg.get("screen_mode", "normal"),
+                        "camera_flip": bool(cfg.get("camera_flip", False)),
                         "camera_ready": ctx.cam.hardware_ready,
                         "fps": ctx.cam.fps,
                         "person_count": ctx.cam.last_person_count,
@@ -1473,7 +1474,15 @@ def make_handler(ctx: PineGuardContext):
                     scr_res = ctx.cam.apply_screen_mode(body["screen_mode"])
                 if "armed" in body:
                     ctx.cfg.set_value("armed", bool(body["armed"]))
-                self._send_json(200, {"ok": True, "audio_mode": mode, "screen_mode": ctx.cfg.get().get("screen_mode", "normal"), "screen_result": scr_res})
+                if "camera_flip" in body:
+                    ctx.cfg.set_value("camera_flip", bool(body["camera_flip"]))
+                self._send_json(200, {"ok": True, "audio_mode": mode, "screen_mode": ctx.cfg.get().get("screen_mode", "normal"), "camera_flip": bool(ctx.cfg.get().get("camera_flip", False)), "screen_result": scr_res})
+                return
+
+            if path == "/api/v1/camera/flip":
+                flip = bool(body.get("camera_flip", not ctx.cfg.get().get("camera_flip", False)))
+                ctx.cfg.set_value("camera_flip", flip)
+                self._send_json(200, {"ok": True, "camera_flip": flip, "message": "已切换为倒挂画面（180° 翻转）" if flip else "已恢复正向画面"})
                 return
 
             if path.startswith("/api/v1/config/"):

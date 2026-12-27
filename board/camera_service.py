@@ -1064,14 +1064,31 @@ class CameraService:
             fps_t0 = time.time()
             last_rec_feed = 0.0
             last_ss_draw = 0.0
+            last_flip = None
+            hw_flip_ok = True
 
             while not self._stop.is_set():
+                cfg = self.cfg.get()
+                want_flip = bool(cfg.get("camera_flip", False))
+                if want_flip != last_flip:
+                    last_flip = want_flip
+                    try:
+                        cam.hmirror(want_flip)
+                        cam.vflip(want_flip)
+                        hw_flip_ok = True
+                    except Exception:
+                        hw_flip_ok = False
+
                 img = cam.read()
                 if img is None:
                     time.sleep(0.05)
                     continue
+                if want_flip and not hw_flip_ok:
+                    try:
+                        img = img.rotate(180)
+                    except Exception:
+                        pass
 
-                cfg = self.cfg.get()
                 rules = cfg.get("rules", {})
                 roi = rules.get("roi", [0.08, 0.08, 0.84, 0.84])
                 rx = int(roi[0] * img.width())

@@ -612,6 +612,7 @@ label{display:block;font-size:12.5px;font-weight:600;color:var(--text-2);margin:
             <div class="card-hd" style="margin-bottom:12px">
               <div class="card-title">门口画面 <span class="badge blue" id="dgStatusBadge">就绪</span></div>
               <div class="row">
+                <button class="btn" id="flipToggleBtn" onclick="toggleCameraFlip()" title="倒挂安装时点击翻转 180°">正向</button>
                 <button class="btn" id="camToggleBtn" onclick="toggleCamPreview()">实时预览</button>
                 <button class="btn success" id="armToggleBtn" onclick="toggleArm()">看护中</button>
               </div>
@@ -1661,6 +1662,8 @@ async function refreshAll(){
   }
   const ab=document.getElementById('armToggleBtn');
   if(ab){ ab.textContent=h.armed?'看护中':'已暂停'; ab.className=h.armed?'btn success':'btn'; }
+  const fb=document.getElementById('flipToggleBtn');
+  if(fb){ fb.textContent=h.camera_flip?'倒挂 180°':'正向'; fb.className=h.camera_flip?'btn primary':'btn'; }
   checkIncomingCall(h.active_call);
   const st=h.storage_targets||{};
   const dgT=st.doorguard||st.default||['emmc'];
@@ -1733,6 +1736,13 @@ async function saveScopeTargets(scope){
   toast('已设为存至：'+arr.map(x=>names[x]).join(' + '));
 }
 async function toggleArm(){ await api('/api/v1/audio/mode',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({audio_mode:HEALTH.audio_mode||'silent',armed:!HEALTH.armed})}); refreshAll(); }
+async function toggleCameraFlip(){
+  const next=!HEALTH.camera_flip;
+  const d=await api('/api/v1/camera/flip',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({camera_flip:next})});
+  HEALTH.camera_flip=!!d.camera_flip;
+  toast(d.message||(HEALTH.camera_flip?'已切换为倒挂画面':'已恢复正向画面'));
+  refreshAll();
+}
 async function takeSnap(){ const d=await api('/api/v1/camera/snapshot',{method:'POST'}); toast(d.ok?'已抓拍：'+d.snapshot_file:'抓拍失败'); }
 async function toggleRecord(){
   if(REC_ON){
