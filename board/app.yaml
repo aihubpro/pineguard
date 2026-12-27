@@ -1,0 +1,9 @@
+id: pineguard
+name: NaoduHub
+name[zh]: 脑度中枢
+version: 1.1.0
+author: Xiong (PanelAI)
+desc: Naodu AI Edge Hub & LAN Control Server
+desc[zh]: 脑度中枢 · 家庭 AI 感知与局域网总控服务器
+files:
+  - main.py

@@ -1,0 +1,2881 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>脑度中枢 · Naodu Hub</title>
+<link rel="icon" type="image/webp" href="/logo.webp">
+<style>
+:root{
+  --sb-w:256px;--sb-min:64px;--sb-bg:#0B1121;--sb-hover:#1F2937;--sb-text:#bfcbd9;
+  --hd-h:64px;--hd-bg:#ffffff;--hd-border:#e5e7eb;--hd-hover:#f3f4f6;
+  --bg:#F3F4F6;--card:#ffffff;--card-2:#f9fafb;--border:#e5e7eb;
+  --text:#111827;--text-2:#4b5563;--muted:#9ca3af;
+  --primary:#2563eb;--primary-hover:#1d4ed8;--primary-soft:#eff6ff;
+  --green:#10b981;--green-soft:#ecfdf5;--green-border:#a7f3d0;
+  --red:#ef4444;--red-soft:#fef2f2;--red-border:#fecaca;
+  --amber:#f59e0b;--amber-soft:#fffbeb;
+  --purple:#7c3aed;--purple-soft:#f5f3ff;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 1px 3px rgba(0,0,0,.03);
+}
+[data-theme="dark"]{
+  --sb-bg:#0B1121;--sb-hover:#1F2937;--sb-text:#9ca3af;
+  --hd-bg:#0B1121;--hd-border:rgba(255,255,255,.09);--hd-hover:#1F2937;
+  --bg:#0B1121;--card:#111827;--card-2:#1F2937;--border:rgba(255,255,255,.09);
+  --text:#f9fafb;--text-2:#d1d5db;--muted:#6b7280;
+  --primary:#3b82f6;--primary-hover:#2563eb;--primary-soft:rgba(59,130,246,.15);
+  --green:#10b981;--green-soft:rgba(16,185,129,.15);--green-border:rgba(16,185,129,.3);
+  --red:#ef4444;--red-soft:rgba(239,68,68,.15);--red-border:rgba(239,68,68,.3);
+  --amber:#f59e0b;--amber-soft:rgba(245,158,11,.15);
+  --purple:#a78bfa;--purple-soft:rgba(139,92,246,.16);
+  --shadow:0 4px 16px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+body{background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;transition:background .2s,color .2s}
+.hidden{display:none!important}
+svg.ic{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+
+/* Minimalist Warm-Tech Home AI Hub Login */
+@keyframes slowSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes slowSpinRev{from{transform:rotate(360deg)}to{transform:rotate(0deg)}}
+@keyframes softPulse{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(1.08);opacity:.9}}
+@keyframes waveOut{0%{transform:scale(.85);opacity:.45}100%{transform:scale(1.45);opacity:0}}
+
+.login-shell{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;background:var(--card)}
+.login-hero{position:relative;overflow:hidden;padding:44px 52px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(circle at 50% 48%,rgba(251,191,36,.13),transparent 36%),radial-gradient(circle at 50% 48%,rgba(37,99,235,.14),transparent 62%),linear-gradient(160deg,#f8fafc 0%,#eef3fb 55%,#e6eef9 100%)}
+[data-theme="dark"] .login-hero{background:radial-gradient(circle at 50% 48%,rgba(251,191,36,.12),transparent 34%),radial-gradient(circle at 50% 48%,rgba(37,99,235,.22),transparent 60%),linear-gradient(160deg,#070b14 0%,#0c1527 60%,#0f1a30 100%)}
+.hero-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(37,99,235,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(37,99,235,.045) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(circle at 50% 50%,black 25%,transparent 75%);-webkit-mask-image:radial-gradient(circle at 50% 50%,black 25%,transparent 75%);pointer-events:none}
+
+.hero-stage{position:relative;flex:1;display:flex;align-items:center;justify-content:center;min-height:360px}
+.hub-visual{position:relative;width:340px;height:340px;display:flex;align-items:center;justify-content:center}
+.hub-wave{position:absolute;width:220px;height:220px;border-radius:50%;border:1px solid rgba(37,99,235,.26);animation:waveOut 4.4s cubic-bezier(.22,1,.36,1) infinite}
+.hub-wave.w2{animation-delay:2.2s}
+.hub-orbit{position:absolute;inset:12px;animation:slowSpin 34s linear infinite}
+.hub-orbit-in{position:absolute;inset:48px;animation:slowSpinRev 24s linear infinite}
+.hub-warm-glow{position:absolute;width:128px;height:128px;border-radius:50%;background:radial-gradient(circle,rgba(251,191,36,.32) 0%,rgba(37,99,235,.14) 55%,transparent 75%);filter:blur(16px);animation:softPulse 5s ease-in-out infinite}
+.hub-emblem{position:relative;z-index:2;width:132px;height:132px;border-radius:34px;background:rgba(255,255,255,.78);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.95);box-shadow:0 24px 60px rgba(15,23,42,.1),0 0 0 1px rgba(37,99,235,.08);display:flex;align-items:center;justify-content:center}
+[data-theme="dark"] .hub-emblem{background:rgba(17,24,39,.72);border-color:rgba(148,163,184,.2);box-shadow:0 24px 60px rgba(0,0,0,.55)}
+
+.hero-h1{font-size:34px;font-weight:800;letter-spacing:-.5px;color:var(--text);line-height:1.25}
+.hero-sub{margin-top:8px;font-size:14.5px;color:var(--text-2);font-weight:400;letter-spacing:.3px}
+.login-pane{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 28px;background:var(--card)}
+.login-top-tools{position:absolute;top:24px;right:28px;display:flex;align-items:center;gap:10px}
+.login-form{width:100%;max-width:360px}
+.inp-wrap{position:relative;margin-bottom:16px}
+.inp-wrap svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);width:17px;height:17px;pointer-events:none}
+.inp-wrap input{padding:12px 40px 12px 40px;border-radius:10px;background:var(--card-2);font-size:14px}
+.inp-eye{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:transparent;border:none;color:var(--muted);cursor:pointer;padding:4px}
+.login-btn{width:100%;padding:13px;border-radius:10px;border:none;background:linear-gradient(90deg,#2563eb,#3b82f6);color:#fff;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 8px 20px rgba(37,99,235,.26);transition:.15s}
+.login-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+@media(max-width:960px){.login-shell{grid-template-columns:1fr}.login-hero{display:none}}
+.brand-mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#2563eb,#06b6d4);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex-shrink:0}
+
+/* Shell */
+.layout{display:flex;min-height:100vh;width:100%}
+.sidebar{width:var(--sb-w);background:var(--sb-bg);color:#fff;display:flex;flex-direction:column;flex-shrink:0;position:sticky;top:0;height:100vh;z-index:40;transition:width .2s ease;border-right:1px solid rgba(255,255,255,.06);overflow:hidden}
+.sidebar.collapsed{width:var(--sb-min)}
+.sb-logo{height:var(--hd-h);padding:0 16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,.07);white-space:nowrap;overflow:hidden}
+.sb-logo-txt{font-size:17px;font-weight:700;letter-spacing:.3px;transition:opacity .15s}
+.sidebar.collapsed .sb-logo-txt,.sidebar.collapsed .sb-group,.sidebar.collapsed .sb-label{opacity:0;width:0;overflow:hidden;pointer-events:none}
+.sidebar.collapsed .sb-logo{justify-content:center;padding:0}
+.sb-nav{flex:1;overflow-y:auto;overflow-x:hidden;padding:10px}
+.sb-group{font-size:11px;color:#64748b;padding:14px 12px 6px;font-weight:600;white-space:nowrap}
+.sb-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;color:var(--sb-text);cursor:pointer;font-size:14px;font-weight:500;margin-bottom:3px;border:none;background:transparent;width:100%;text-align:left;white-space:nowrap;transition:background .15s,color .15s}
+.sidebar.collapsed .sb-item{justify-content:center;padding:11px 0}
+.sb-item:hover{background:var(--sb-hover);color:#fff}
+.sb-item.active{background:var(--primary);color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.35)}
+
+/* Header */
+.main-col{flex:1;display:flex;flex-direction:column;min-width:0;width:100%}
+.topbar{height:var(--hd-h);background:var(--hd-bg);border-bottom:1px solid var(--hd-border);padding:0 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:30}
+.tb-left,.tb-right{display:flex;align-items:center;gap:10px;min-width:0}
+.tb-btn{width:36px;height:36px;border-radius:9px;border:none;background:transparent;color:var(--text-2);cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative;transition:.15s}
+.tb-btn:hover{background:var(--hd-hover);color:var(--primary)}
+.tb-crumb{font-size:15px;font-weight:700;color:var(--text)}
+.tb-node-pill{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:9px;border:1px solid var(--border);background:var(--card-2);font-size:13px;color:var(--text-2);font-weight:500}
+.tb-ver{padding:4px 11px;border-radius:999px;border:1px solid var(--border);background:var(--card-2);font-size:12px;color:var(--text-2);font-weight:600}
+.notif-badge{position:absolute;top:3px;right:3px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--red);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.user-chip{display:flex;align-items:center;gap:9px;padding:4px 8px;border-radius:10px;cursor:pointer;transition:.15s}
+.user-chip:hover{background:var(--hd-hover)}
+.user-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+
+/* Popover & Modal */
+.notif-pop{position:fixed;top:68px;right:20px;width:380px;max-width:calc(100vw - 24px);background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.18);z-index:60;overflow:hidden}
+.notif-pop-hd{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:14px}
+.notif-pop-bd{max-height:380px;overflow-y:auto}
+.notif-row{padding:12px 16px;border-bottom:1px solid var(--border);cursor:pointer}
+.notif-row:hover{background:var(--card-2)}
+/* PanelAI Slide-Over AI Settings Drawer & Model Picker */
+.drawer-mask{position:fixed;inset:0;background:rgba(11,17,33,.42);z-index:85;display:flex;justify-content:flex-end}
+.drawer-panel{width:430px;max-width:100vw;height:100vh;background:var(--card);border-left:1px solid var(--border);display:flex;flex-direction:column;box-shadow:-16px 0 40px rgba(0,0,0,.18)}
+.drawer-hd{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:700}
+.drawer-bd{flex:1;overflow-y:auto;padding:18px 20px}
+.drawer-ft{padding:14px 20px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--card-2)}
+.seg-tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--card-2);border:1px solid var(--border);border-radius:10px;padding:3px;gap:4px;margin-bottom:16px}
+.seg-btn{padding:8px;border:none;border-radius:8px;background:transparent;color:var(--text-2);font-size:13px;font-weight:600;cursor:pointer;transition:.15s}
+.seg-btn.active{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.mchk-box{border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--card-2);max-height:190px;overflow-y:auto;margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.mchk-row{display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer}
+.mchk-row input{width:auto}
+.mpick-wrap{position:relative}
+.mpick-pop{position:absolute;bottom:42px;right:0;width:270px;background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:0 14px 36px rgba(0,0,0,.16);padding:6px;z-index:50}
+.mpick-item{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:13px;gap:8px}
+.mpick-item:hover,.mpick-item.active{background:var(--primary-soft);color:var(--primary)}
+.mpick-add{border-top:1px solid var(--border);margin-top:4px;padding:8px 10px;color:var(--primary);font-size:12.5px;font-weight:600;cursor:pointer;border-radius:6px}
+.mpick-add:hover{background:var(--primary-soft)}
+.tag-local{padding:1px 6px;border-radius:5px;font-size:11px;font-weight:600;background:var(--card-2);color:var(--text-2);border:1px solid var(--border)}
+.tag-cloud{padding:1px 6px;border-radius:5px;font-size:11px;font-weight:600;background:var(--red-soft);color:var(--red)}
+.modal-mask{position:fixed;inset:0;background:rgba(11,17,33,.55);z-index:80;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal-card{width:100%;max-width:520px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.28);max-height:90vh;overflow-y:auto}
+
+/* Full-Width Content */
+.content{padding:20px 24px;width:100%;flex:1}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:18px}
+.kpi-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:16px}
+.kpi-card.clickable{cursor:pointer;transition:.15s;gap:8px;padding:16px 20px}
+.kpi-card.clickable:hover{border-color:var(--primary)}
+.kpi-card.clickable.active{border-color:var(--primary);background:var(--primary-soft);box-shadow:0 0 0 2px rgba(37,99,235,.15)}
+.st-bar{display:inline-flex;align-items:center;gap:10px;padding:4px 10px;border-radius:8px;background:var(--card-2);border:1px solid var(--border);font-size:12.5px;color:var(--text-2)}
+.st-bar label{margin:0;display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-size:12.5px;color:var(--text)}
+.st-bar input[type="checkbox"]{width:auto;margin:0}
+.kpi-top{display:flex;align-items:center;justify-content:space-between}
+.kpi-ic{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.kpi-ic.blue{background:var(--primary-soft);color:var(--primary)}
+.kpi-ic.purple{background:var(--purple-soft);color:var(--purple)}
+.kpi-ic.green{background:var(--green-soft);color:var(--green)}
+.kpi-ic.amber{background:var(--amber-soft);color:var(--amber)}
+.kpi-lbl{font-size:13px;color:var(--text-2);margin-bottom:4px}
+.kpi-val{font-size:28px;font-weight:800;letter-spacing:-.5px}
+
+.grid-2-1{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:18px}
+.grid-1-2{display:grid;grid-template-columns:300px 1fr;gap:16px;margin-bottom:18px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:18px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
+.card-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:12px;flex-wrap:wrap}
+.card-title{font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}
+.card.alert-box{padding:0;overflow:hidden}
+.alert-hd{background:var(--red-soft);border-bottom:1px solid var(--red-border);padding:13px 20px;display:flex;align-items:center;justify-content:space-between;color:var(--red);font-weight:700;font-size:14px}
+.alert-bd{padding:16px 20px}
+
+.node-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.node-card{border:1px solid var(--border);border-radius:12px;padding:16px;background:var(--card-2)}
+.node-card.on{border-color:rgba(37,99,235,.4);background:var(--card)}
+.node-card.off{border-color:var(--red-border);background:var(--red-soft)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.dot.on{background:var(--green)}
+.dot.off{background:var(--muted)}
+.prog{height:6px;border-radius:99px;background:var(--border);overflow:hidden;margin-top:8px}
+.prog>div{height:100%;border-radius:99px;background:var(--primary)}
+
+.wb-toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:12px;flex-wrap:wrap}
+.wb-tabs{display:flex;gap:4px;border-bottom:1px solid var(--border)}
+.wb-tab{padding:8px 16px;border:none;background:transparent;color:var(--text-2);font-size:14px;font-weight:600;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.wb-tab.active{color:var(--primary);border-bottom-color:var(--primary)}
+.wb-list{display:flex;flex-direction:column;gap:12px}
+.wb-card{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--border);border-radius:12px;padding:16px 20px;box-shadow:var(--shadow);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.wb-card.running{border-left-color:var(--green)}
+.wb-icon{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.wb-info{flex:1;min-width:240px}
+.wb-title{font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.wb-desc{font-size:13px;color:var(--text-2);margin-bottom:8px}
+.wb-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* PanelAI-style Full-Height Message Center */
+.msg-shell{background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:calc(100vh - 104px);overflow:hidden}
+.msg-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px 0;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.msg-tabs{display:flex;align-items:center;gap:4px}
+.msg-tab{padding:10px 16px;border:none;background:transparent;color:var(--text-2);font-size:13.5px;font-weight:600;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;display:inline-flex;align-items:center;gap:6px;border-radius:8px 8px 0 0;transition:.15s}
+.msg-tab:hover{color:var(--text)}
+.msg-tab.active{color:var(--primary);border-bottom-color:var(--primary);background:var(--primary-soft)}
+.msg-cnt{font-size:11px;padding:1px 6px;border-radius:99px;background:var(--card-2);color:var(--text-2);font-weight:700}
+.msg-tab.active .msg-cnt{background:var(--primary);color:#fff}
+.msg-bar{display:flex;align-items:center;justify-content:space-between;padding:10px 20px;border-bottom:1px solid var(--border);background:var(--card);gap:10px}
+.msg-list{flex:1;overflow-y:auto}
+.msg-row{display:flex;align-items:center;gap:14px;padding:15px 20px;border-bottom:1px solid var(--border);border-left:3px solid transparent;cursor:pointer;transition:.12s}
+.msg-row:hover{background:var(--card-2)}
+.msg-row.unread{border-left-color:var(--primary);background:rgba(37,99,235,.03)}
+.msg-dot{width:7px;height:7px;border-radius:50%;background:var(--primary);flex-shrink:0}
+.msg-dot.read{visibility:hidden}
+.msg-ic{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.msg-ic.red{background:var(--red-soft);color:var(--red)}
+.msg-ic.amber{background:var(--amber-soft);color:var(--amber)}
+.msg-ic.blue{background:var(--primary-soft);color:var(--primary)}
+.msg-foot{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text-2);background:var(--card)}
+
+/* Hover-only sleek scrollbars */
+*{scrollbar-width:thin;scrollbar-color:transparent transparent}
+*:hover{scrollbar-color:rgba(148,163,184,.45) transparent}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:transparent;border-radius:99px}
+*:hover::-webkit-scrollbar-thumb{background:rgba(148,163,184,.45)}
+::-webkit-scrollbar-thumb:hover{background:rgba(100,116,139,.7)}
+
+/* Modern Terminal Log Box */
+.term-wrap{border-radius:12px;overflow:hidden;border:1px solid #1e293b;background:#0b1120;display:flex;flex-direction:column;flex:1;min-height:360px}
+.term-hd{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#111827;border-bottom:1px solid #1e293b}
+.term-dots{display:flex;align-items:center;gap:6px}
+.term-dots i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.term-body{flex:1;padding:14px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.65;color:#cbd5e1;white-space:pre-wrap;word-break:break-all;overflow-y:auto;max-height:calc(100vh - 280px)}
+.sys-pane{padding:24px 28px;flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:0}
+.sys-sec{padding:20px 0;border-bottom:1px solid var(--border)}
+.sys-sec:first-child{padding-top:0}
+.sys-sec:last-child{border-bottom:none;padding-bottom:0}
+.sys-sec-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:12px}
+.sys-sec-title{font-size:15px;font-weight:700;color:var(--text)}
+
+/* Table */
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th,.tbl td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--border)}
+.tbl th{color:var(--text-2);font-weight:600;font-size:12.5px;background:var(--card-2)}
+
+.badge{padding:3px 9px;border-radius:6px;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px}
+.badge.green{background:var(--green-soft);color:var(--green)}
+.badge.blue{background:var(--primary-soft);color:var(--primary)}
+.badge.red{background:var(--red-soft);color:var(--red)}
+.badge.amber{background:var(--amber-soft);color:var(--amber)}
+.badge.purple{background:var(--purple-soft);color:var(--purple)}
+.badge.gray{background:var(--card-2);color:var(--text-2);border:1px solid var(--border)}
+
+.btn{padding:8px 14px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:6px;transition:.15s;white-space:nowrap}
+.btn:hover{border-color:var(--primary);color:var(--primary);background:var(--primary-soft)}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn.primary:hover{background:var(--primary-hover);color:#fff}
+.btn.success{background:var(--green);border-color:var(--green);color:#fff}
+.btn.soft-red{background:var(--red-soft);border-color:var(--red-border);color:var(--red)}
+.btn.sm{padding:5px 10px;font-size:12px}
+
+input,select,textarea{background:var(--card-2);border:1px solid var(--border);color:var(--text);padding:9px 12px;border-radius:8px;font-size:13.5px;width:100%;outline:none;transition:.15s}
+input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+label{display:block;font-size:12.5px;font-weight:600;color:var(--text-2);margin:10px 0 5px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.kv{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border);font-size:13.5px;gap:12px}
+.kv:last-child{border-bottom:none}
+.kv-k{color:var(--text-2)}
+.kv-v{font-weight:600}
+
+.dg-shell{display:grid;grid-template-columns:1fr 340px;gap:16px;height:calc(100vh - 104px);min-height:540px}
+.dg-left{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;box-shadow:var(--shadow);min-height:0}
+.dg-right{display:flex;flex-direction:column;gap:14px;min-height:0;overflow-y:auto}
+.dg-stage{flex:1;min-height:280px;background:#0b1120;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#94a3b8;border:1px solid var(--border)}
+.dg-stage img{width:100%;height:100%;object-fit:contain}
+.cam-stage{width:100%;aspect-ratio:16/10;max-height:540px;background:#0b1120;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#94a3b8;border:1px solid var(--border)}
+.cam-stage img{width:100%;height:100%;object-fit:contain}
+@media(max-width:1024px){.dg-shell{grid-template-columns:1fr;height:auto}}
+
+/* PanelAI 3-Column AI Assistant Workspace */
+.ai-shell{display:grid;grid-template-columns:246px 1fr 264px;height:calc(100vh - 104px);min-height:540px;background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.ai-left{background:var(--card-2);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:14px 12px;overflow:hidden}
+.ai-new-btn{width:100%;padding:9px 14px;border-radius:10px;border:1px solid var(--green-border);background:var(--green-soft);color:var(--green);font-weight:700;font-size:13.5px;cursor:pointer;text-align:left;margin-bottom:10px;transition:.15s}
+.ai-new-btn:hover{filter:brightness(.97)}
+.ai-nav-btn{width:100%;display:flex;align-items:center;gap:9px;padding:8px 11px;border-radius:9px;border:none;background:transparent;color:var(--text-2);font-size:13.5px;font-weight:500;cursor:pointer;margin-bottom:2px;text-align:left;transition:.15s}
+.ai-nav-btn:hover{background:var(--hd-hover);color:var(--text)}
+.ai-nav-btn.active{background:var(--primary-soft);color:var(--primary);font-weight:600}
+.ai-hist{flex:1;overflow-y:auto;margin-top:8px;padding-top:8px;border-top:1px solid var(--border)}
+.ai-hist-item{display:flex;align-items:center;justify-content:space-between;padding:7px 10px;border-radius:8px;font-size:13px;color:var(--text-2);cursor:pointer;margin-bottom:2px;gap:6px}
+.ai-hist-item:hover,.ai-hist-item.active{background:var(--card);color:var(--text);font-weight:600}
+.ai-hist-del{border:none;background:transparent;color:var(--muted);cursor:pointer;font-size:14px;padding:0 4px}
+.ai-hist-del:hover{color:var(--red)}
+.ai-center{display:flex;flex-direction:column;min-width:0;height:100%;background:linear-gradient(180deg,var(--card) 0%,var(--card-2) 100%);position:relative}
+.ai-chat-scroll{flex:1;overflow-y:auto;padding:24px 32px;display:flex;flex-direction:column;gap:14px}
+.ai-welcome{margin:auto;text-align:center;max-width:640px;padding:20px 10px}
+.ai-bot-ic{width:56px;height:56px;border-radius:16px;background:var(--purple-soft);color:var(--purple);display:inline-flex;align-items:center;justify-content:center;margin-bottom:16px;box-shadow:0 8px 24px rgba(124,58,237,.12)}
+.ai-pill{padding:8px 15px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text-2);font-size:13px;cursor:pointer;transition:.15s}
+.ai-pill:hover{border-color:var(--primary);color:var(--primary);background:var(--primary-soft)}
+.ai-composer-wrap{padding:12px 28px 18px}
+.ai-composer{background:var(--card);border:1.5px solid rgba(37,99,235,.32);border-radius:16px;padding:12px 14px 10px;box-shadow:0 8px 26px rgba(37,99,235,.07);transition:border-color .15s,box-shadow .15s}
+.ai-composer:focus-within{border-color:var(--primary);box-shadow:0 8px 30px rgba(37,99,235,.14)}
+.ai-composer textarea{border:none;background:transparent;padding:2px 4px;resize:none;font-size:14px;line-height:1.55;min-height:54px;max-height:140px;box-shadow:none!important}
+.ai-comp-bar{display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px solid var(--border);gap:8px;flex-wrap:wrap}
+.ai-right{background:var(--card);border-left:1px solid var(--border);padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:16px}
+.ai-subpane{flex:1;overflow-y:auto;padding:22px 28px}
+.msg{max-width:82%;padding:11px 15px;border-radius:12px;font-size:13.5px;line-height:1.6;white-space:pre-wrap}
+.msg.user{align-self:flex-end;background:var(--primary);color:#fff}
+.msg.ai{align-self:flex-start;background:var(--card);border:1px solid var(--border);color:var(--text);box-shadow:var(--shadow)}
+@media(max-width:1100px){.ai-shell{grid-template-columns:210px 1fr}.ai-right{display:none}}
+@media(max-width:768px){.ai-shell{grid-template-columns:1fr;height:calc(100vh - 96px)}.ai-left{display:none}}
+
+.ev-item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--border);align-items:flex-start}
+.ev-item:last-child{border-bottom:none}
+.ev-thumb{width:136px;height:90px;border-radius:8px;object-fit:cover;background:#0b1120;flex-shrink:0;cursor:pointer}
+.log-box{background:#0b1120;color:#cbd5e1;font-family:Consolas,monospace;font-size:12px;line-height:1.5;padding:14px;border-radius:10px;max-height:280px;overflow:auto;white-space:pre-wrap}
+.toast{position:fixed;bottom:24px;right:24px;background:#111827;color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;font-weight:500;z-index:99;box-shadow:0 12px 30px rgba(0,0,0,.25);display:none}
+.small{font-size:12px;color:var(--muted)}
+
+@media(max-width:1100px){
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .grid-2-1,.grid-1-2,.grid-3,.grid-2{grid-template-columns:1fr}
+  .tb-node-pill{display:none}
+}
+@media(max-width:768px){
+  .sidebar{position:fixed;left:0;top:0;transform:translateX(-100%);width:240px!important}
+  .sidebar.mobile-open{transform:translateX(0)}
+  .content{padding:14px}
+}
+</style>
+</head>
+<body>
+
+<!-- MINIMALIST WARM-TECH LOGIN -->
+<div id="loginBox" class="login-shell hidden">
+  <div class="login-hero">
+    <div class="hero-grid-bg"></div>
+
+    <div class="row" style="gap:10px;z-index:4">
+      <img src="/logo.webp" alt="Logo" style="width:34px;height:34px;border-radius:9px;object-fit:cover;box-shadow:0 2px 6px rgba(37,99,235,.2)">
+      <span style="font-size:19px;font-weight:800;color:var(--text);letter-spacing:.3px">脑度中枢</span>
+    </div>
+
+    <div class="hero-stage">
+      <div class="hub-visual">
+        <div class="hub-wave"></div>
+        <div class="hub-wave w2"></div>
+        <div class="hub-warm-glow"></div>
+
+        <!-- Outer slow orbital ring -->
+        <svg class="hub-orbit" viewBox="0 0 316 316" fill="none">
+          <circle cx="158" cy="158" r="150" stroke="rgba(37,99,235,0.18)" stroke-width="1" stroke-dasharray="6 8"/>
+          <circle cx="158" cy="8" r="4.5" fill="#2563eb"/>
+          <circle cx="295" cy="218" r="3.5" fill="#f59e0b"/>
+        </svg>
+
+        <!-- Inner counter-rotating ring -->
+        <svg class="hub-orbit-in" viewBox="0 0 244 244" fill="none">
+          <circle cx="122" cy="122" r="114" stroke="rgba(37,99,235,0.24)" stroke-width="1.2"/>
+          <circle cx="22" cy="68" r="3.5" fill="#38bdf8"/>
+        </svg>
+
+        <!-- Minimalist Home × AI Core Emblem -->
+        <div class="hub-emblem">
+          <svg width="68" height="68" viewBox="0 0 64 64" fill="none">
+            <path d="M10 30L32 12L54 30V51C54 53.2 52.2 55 50 55H14C11.8 55 10 53.2 10 51V30Z" stroke="#2563eb" stroke-width="2.6" stroke-linejoin="round" fill="rgba(37,99,235,0.06)"/>
+            <circle cx="32" cy="36" r="9.5" stroke="#2563eb" stroke-width="2.4" fill="rgba(251,191,36,0.22)"/>
+            <circle cx="32" cy="36" r="3.8" fill="#f59e0b"/>
+            <path d="M23 19.5C25.6 17.4 28.7 16.2 32 16.2C35.3 16.2 38.4 17.4 41 19.5" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div style="z-index:4;display:flex;align-items:center;gap:9px">
+      <span style="width:7px;height:7px;border-radius:50%;background:var(--primary);box-shadow:0 0 8px rgba(37,99,235,.65);animation:softPulse 2.4s ease-in-out infinite;display:inline-block"></span>
+      <span class="hero-sub" style="margin:0;font-size:14px">看得见的家，懂你的 AI</span>
+    </div>
+  </div>
+
+  <div class="login-pane">
+    <div class="login-top-tools">
+      <button class="tb-btn" title="切换白天 / 黑暗模式" onclick="toggleTheme()" id="loginThemeBtn">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+
+    <div class="login-form">
+      <div style="font-size:28px;font-weight:800;margin-bottom:6px">欢迎使用</div>
+      <div style="font-size:13.5px;color:var(--muted);margin-bottom:26px">欢迎回来，请输入您的管理员信息</div>
+
+      <div style="border-bottom:1px solid var(--border);margin-bottom:22px;display:flex">
+        <span style="padding:0 4px 10px;font-size:15px;font-weight:700;border-bottom:2px solid var(--primary);color:var(--text)">登录</span>
+      </div>
+
+      <div class="inp-wrap">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <input id="userInput" type="text" value="naodu" placeholder="请输入账号">
+      </div>
+
+      <div class="inp-wrap">
+        <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <input id="pwInput" type="password" placeholder="请输入密码" onkeydown="if(event.key==='Enter')doLogin()">
+        <button class="inp-eye" type="button" onclick="const i=document.getElementById('pwInput');i.type=i.type==='password'?'text':'password'">👁</button>
+      </div>
+
+      <div class="row" style="justify-content:space-between;margin-bottom:22px">
+        <label style="margin:0;display:flex;align-items:center;gap:6px;font-weight:500"><input type="checkbox" checked style="width:auto"> 记住我</label>
+        <span class="small">默认：naodu / panelai.cn</span>
+      </div>
+
+      <button class="login-btn" onclick="doLogin()">登录</button>
+      <div style="text-align:center;margin-top:24px" class="small">Naodu Hub · Powered by PanelAI</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN SHELL -->
+<div id="appWrap" class="layout hidden">
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-logo">
+      <img src="/logo.webp" alt="Logo" style="width:32px;height:32px;border-radius:8px;object-fit:cover;flex-shrink:0">
+      <span class="sb-logo-txt">脑度中枢</span>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-group">总览</div>
+      <button class="sb-item active" data-page="dashboard" title="我的家" onclick="go('dashboard')">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span class="sb-label">我的家</span>
+      </button>
+      <button class="sb-item" data-page="agent" title="AI 助理" onclick="go('agent')">
+        <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg>
+        <span class="sb-label">AI 助理</span>
+      </button>
+
+      <div class="sb-group">智能应用</div>
+      <button class="sb-item" data-page="doorguard" title="门口看护" onclick="go('doorguard')">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+        <span class="sb-label">门口看护</span>
+      </button>
+      <button class="sb-item" data-page="ocr" title="文档扫描" onclick="go('ocr')">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
+        <span class="sb-label">文档扫描</span>
+      </button>
+      <button class="sb-item" data-page="files" title="文件管理" onclick="go('files')">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        <span class="sb-label">文件管理</span>
+      </button>
+
+      <div class="sb-group">全屋与接口</div>
+      <button class="sb-item" data-page="lan" title="全屋节点" onclick="go('lan')">
+        <svg class="ic" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+        <span class="sb-label">全屋节点</span>
+      </button>
+      <button class="sb-item" data-page="sources" title="接口聚合" onclick="go('sources')">
+        <svg class="ic" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        <span class="sb-label">接口聚合</span>
+      </button>
+
+      <div class="sb-group">系统</div>
+      <button class="sb-item" data-page="messages" title="消息中心" onclick="go('messages')">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span class="sb-label">消息中心</span>
+      </button>
+      <button class="sb-item" data-page="system" title="系统设置" onclick="go('system')">
+        <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span class="sb-label">系统设置</span>
+      </button>
+    </nav>
+  </aside>
+
+  <div class="main-col">
+    <header class="topbar">
+      <div class="tb-left">
+        <button class="tb-btn" title="展开 / 收起侧边栏" onclick="toggleSidebar()">
+          <svg class="ic" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="tb-crumb" id="pageTitle">我的家</div>
+        <div class="tb-node-pill">
+          <span class="dot on"></span>
+          <span id="topNodeTxt">脑度中枢 (192.168.10.29)</span>
+        </div>
+      </div>
+
+      <div class="tb-right">
+        <span class="tb-ver">Naodu v1.1</span>
+        <button class="tb-btn" title="切换白天 / 黑暗模式" onclick="toggleTheme()" id="themeBtn"></button>
+        <button class="tb-btn" title="消息中心" onclick="toggleNotifPop()">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="notif-badge hidden" id="notifCnt">0</span>
+        </button>
+        <div class="user-chip" onclick="toggleUserPop()">
+          <div style="text-align:right;line-height:1.2">
+            <div style="font-size:13px;font-weight:700" id="topUserName">naodu</div>
+            <div style="font-size:11px;color:var(--muted)">管理员</div>
+          </div>
+          <div class="user-avatar" id="topUserAvatar" style="padding:0;overflow:hidden;background:transparent"><img src="/logo.webp" alt="Logo" style="width:100%;height:100%;object-fit:cover;border-radius:50%"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- USER MENU POPOVER -->
+    <div id="userPop" class="notif-pop hidden" style="width:180px">
+      <div class="notif-row" onclick="toggleUserPop(false);go('system')" style="font-size:13.5px;font-weight:500">系统设置</div>
+      <div class="notif-row" onclick="doLogout()" style="font-size:13.5px;font-weight:600;color:var(--red)">退出登录</div>
+    </div>
+
+    <!-- NOTIFICATION POPOVER -->
+    <div id="notifPop" class="notif-pop hidden">
+      <div class="notif-pop-hd">
+        <span>消息中心</span>
+        <div class="row">
+          <button class="btn sm" onclick="markAllRead()">全部已读</button>
+          <button class="btn sm primary" onclick="toggleNotifPop(false);go('messages')">全部消息</button>
+        </div>
+      </div>
+      <div class="notif-pop-bd" id="notifPopList"><div style="padding:20px;text-align:center" class="small">暂无新消息</div></div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+      <!-- 1. DASHBOARD -->
+      <section id="p-dashboard">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <div class="kpi-ic blue"><svg class="ic" viewBox="0 0 24 24"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
+              <span class="badge green" id="kArmBadge">布防中</span>
+            </div>
+            <div><div class="kpi-lbl">视觉 NPU 推理帧率</div><div class="kpi-val" id="kFps">-</div></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <div class="kpi-ic purple"><svg class="ic" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg></div>
+              <span class="badge purple">安防日志</span>
+            </div>
+            <div><div class="kpi-lbl">累计看护事件</div><div class="kpi-val" id="kEvents">0</div></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <div class="kpi-ic green"><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/></svg></div>
+              <span class="badge green">局域网</span>
+            </div>
+            <div><div class="kpi-lbl">全屋在线节点</div><div class="kpi-val" id="kLanCount">0</div></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <div class="kpi-ic amber"><svg class="ic" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+              <span class="badge amber" id="kNasBadge">本地缓冲</span>
+            </div>
+            <div><div class="kpi-lbl">本地缓存占用</div><div class="kpi-val" id="kCache">0 MB</div></div>
+          </div>
+        </div>
+
+        <div class="grid-2-1">
+          <div class="card" style="margin-bottom:0">
+            <div class="card-hd">
+              <div class="card-title">全屋设备状态</div>
+              <div class="row">
+                <button class="btn sm" onclick="scanLan();refreshAll()">立即扫描</button>
+                <button class="btn sm primary" onclick="go('lan')">设备管理</button>
+              </div>
+            </div>
+            <div class="node-grid" id="dashNodes"></div>
+          </div>
+          <div class="card" style="margin-bottom:0">
+            <div class="card-hd">
+              <div class="card-title">本机设备信息</div>
+              <span class="badge blue" id="nTempBadge">- °C</span>
+            </div>
+            <div class="kv"><span class="kv-k">设备名称</span><span class="kv-v" id="nName">-</span></div>
+            <div class="kv"><span class="kv-k">芯片与系统</span><span class="kv-v">AX630C · Ubuntu 22.04</span></div>
+            <div class="kv"><span class="kv-k">固件版本</span><span class="kv-v small" id="nFw">-</span></div>
+            <div class="kv"><span class="kv-k">局域网 IP / MAC</span><span class="kv-v small" id="nIp">-</span></div>
+            <div class="kv"><span class="kv-k">Tailscale 组网</span><span class="kv-v" id="nTs">-</span></div>
+            <div class="kv"><span class="kv-k">Wi-Fi 与信号</span><span class="kv-v small" id="nWifi">-</span></div>
+            <div class="kv"><span class="kv-k">运行时长</span><span class="kv-v" id="nUp">-</span></div>
+            <div style="margin-top:12px">
+              <div class="row" style="justify-content:space-between;font-size:12.5px">
+                <span class="kv-k">内存占用：<b id="nMemTxt" style="color:var(--text)">-</b></span>
+                <button class="btn sm" onclick="freeMem()">一键释放内存</button>
+              </div>
+              <div class="prog"><div id="nMemBar" style="width:30%"></div></div>
+            </div>
+            <div style="margin-top:12px">
+              <div class="row" style="justify-content:space-between;font-size:12.5px">
+                <span class="kv-k">机身存储：<b id="nDiskTxt" style="color:var(--text)">-</b></span>
+                <span class="small" id="nSdTxt">SD卡: 未插卡</span>
+              </div>
+              <div class="prog"><div id="nDiskBar" style="width:15%;background:var(--green)"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:0">
+          <div class="card alert-box" style="margin-bottom:0">
+            <div class="alert-hd"><span>最新告警与动态</span><button class="btn sm" onclick="go('events')">查看全部</button></div>
+            <div class="alert-bd" id="dashAlerts"><p class="small">暂无异常告警</p></div>
+          </div>
+          <div class="card" style="margin-bottom:0">
+            <div class="card-hd">
+              <div class="card-title">实时天气与中枢能力</div>
+              <span class="badge blue" id="nWeather">-</span>
+            </div>
+            <div id="dashMods"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. WORKBENCH -->
+      <section id="p-workbench" class="hidden">
+        <div class="wb-toolbar">
+          <div class="wb-tabs">
+            <button class="wb-tab active" onclick="filterWb('all',this)">全部能力实例</button>
+            <button class="wb-tab" onclick="filterWb('running',this)">运行中</button>
+          </div>
+          <input id="wbSearch" placeholder="检索能力模块或 API..." style="max-width:280px" oninput="renderWb()">
+        </div>
+        <div class="wb-list" id="wbList"></div>
+      </section>
+
+      <!-- 3. DOORGUARD (FULL-SCREEN 1-VIEWPORT FIT) -->
+      <section id="p-doorguard" class="hidden">
+        <div class="dg-shell">
+          <div class="dg-left">
+            <div class="card-hd" style="margin-bottom:12px">
+              <div class="card-title">门口画面 <span class="badge blue" id="dgStatusBadge">就绪</span></div>
+              <div class="row">
+                <button class="btn" id="camToggleBtn" onclick="toggleCamPreview()">实时预览</button>
+                <button class="btn success" id="armToggleBtn" onclick="toggleArm()">看护中</button>
+              </div>
+            </div>
+            <div class="dg-stage">
+              <div id="camPlaceholder" style="text-align:center;padding:24px">
+                <svg class="ic" style="width:40px;height:40px;margin-bottom:8px;opacity:.55" viewBox="0 0 24 24"><path d="M16 16v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2m5.66 0H14a2 2 0 0 1 2 2v3.34l1 1L23 7v10"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                <div style="font-size:14px;color:#cbd5e1">点击「实时预览」查看门口画面</div>
+              </div>
+              <img id="liveImg" class="hidden" alt="门口画面">
+            </div>
+            <div class="row" style="margin-top:12px">
+              <button class="btn primary" onclick="takeSnap()">抓拍</button>
+              <button class="btn" id="recToggleBtn" onclick="toggleRecord()">录像</button>
+              <label style="margin:0;display:flex;align-items:center;gap:5px"><input type="checkbox" id="recWithAudio" checked style="width:auto"> 含声音</label>
+              <button class="btn" id="audRecBtn" onclick="toggleAudioRec()">录音</button>
+              <button class="btn" id="listenToggleBtn" onclick="toggleListen()">监听</button>
+              <button class="btn primary" id="pttBtn" onmousedown="startPtt()" onmouseup="stopPtt()" ontouchstart="event.preventDefault();startPtt()" ontouchend="event.preventDefault();stopPtt()">按住对讲</button>
+              <button class="btn" onclick="analyzeNow()">AI 识别</button>
+              <button class="btn soft-red" onclick="playAlert()">警告音</button>
+              <div class="st-bar" title="选择抓拍、录像与录音的保存位置">
+                <span>存至</span>
+                <label><input type="checkbox" id="dgStEmmc" onchange="saveScopeTargets('doorguard')">机身</label>
+                <label><input type="checkbox" id="dgStSd" onchange="saveScopeTargets('doorguard')">SD卡</label>
+                <label><input type="checkbox" id="dgStNas" onchange="saveScopeTargets('doorguard')">NAS</label>
+              </div>
+            </div>
+            <audio id="liveAudio" class="hidden"></audio>
+          </div>
+
+          <div class="dg-right">
+            <div class="card" style="margin-bottom:0">
+              <div class="card-hd" style="margin-bottom:10px"><div class="card-title">声音控制</div></div>
+              <div class="row" style="margin-bottom:10px">
+                <button class="btn sm" id="mSilent" onclick="setAudioMode('silent')">静音</button>
+                <button class="btn sm" id="mSmart" onclick="setAudioMode('smart')">智能威慑</button>
+                <button class="btn sm" id="mManual" onclick="setAudioMode('manual')">手动外放</button>
+              </div>
+              <label>外放音量：<span id="spkVal">75%</span></label>
+              <input type="range" id="spkSlider" min="0" max="100" value="75" style="padding:0" oninput="document.getElementById('spkVal').textContent=this.value+'%'" onchange="saveVolumes(true)">
+              <label>收音灵敏度：<span id="micVal">65%</span></label>
+              <input type="range" id="micSlider" min="0" max="100" value="65" style="padding:0" oninput="document.getElementById('micVal').textContent=this.value+'%'" onchange="saveVolumes(false)">
+              <label>监听音量：<span id="webVolVal">100%</span></label>
+              <input type="range" id="webVolSlider" min="0" max="100" value="100" style="padding:0" oninput="setWebListenVol(this.value)">
+            </div>
+
+            <div class="card" style="margin-bottom:0;flex:1;display:flex;flex-direction:column">
+              <div class="card-hd" style="margin-bottom:10px">
+                <div class="card-title">远程喊话</div>
+                <select id="ttsEngine" style="width:auto;padding:4px 8px;font-size:12px">
+                  <option value="auto">智能切换</option>
+                  <option value="free">免费中文语音</option>
+                  <option value="voxcpm2">VoxCPM2 (云端)</option>
+                </select>
+              </div>
+              <div class="row" style="margin-bottom:8px">
+                <button class="btn sm" onclick="fillTts('您好，快递请放门口就行，谢谢！')">快递代答</button>
+                <button class="btn sm" onclick="fillTts('您已进入监控区域，现场画面已录像保存。')">驱离警告</button>
+                <button class="btn sm" onclick="fillTts('宝贝别急，爸爸马上回来。')">安抚小孩</button>
+              </div>
+              <textarea id="ttsInput" style="flex:1;min-height:74px" placeholder="输入要通过门口扬声器播报的话..."></textarea>
+              <button class="btn primary" style="width:100%;justify-content:center;margin-top:10px" onclick="speakTts()">播报语音</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Integrated Guard Records below DoorGuard (Videos / Snapshots / Audio) -->
+        <div class="card" id="dgRecordsCard" style="margin-top:16px;padding:0;overflow:hidden">
+          <div class="msg-top">
+            <div class="msg-tabs">
+              <button class="msg-tab active" data-rtab="all" onclick="setRecTab('all')">全部 <span class="msg-cnt" id="rcAll">0</span></button>
+              <button class="msg-tab" data-rtab="video" onclick="setRecTab('video')">录像 <span class="msg-cnt" id="rcVid">0</span></button>
+              <button class="msg-tab" data-rtab="photo" onclick="setRecTab('photo')">拍照 <span class="msg-cnt" id="rcPhoto">0</span></button>
+              <button class="msg-tab" data-rtab="audio" onclick="setRecTab('audio')">录音 <span class="msg-cnt" id="rcAud">0</span></button>
+              <button class="msg-tab" data-rtab="locked" onclick="setRecTab('locked')">已加锁 <span class="msg-cnt" id="rcLock">0</span></button>
+            </div>
+            <div class="row" style="padding-bottom:10px;gap:8px">
+              <button class="btn sm" id="evPwdBtn" onclick="openDelPwdModal()">保护密码</button>
+              <button class="btn sm soft-red" onclick="batchDeleteRecs()">删除选中</button>
+              <button class="btn sm primary" onclick="loadEvents()">刷新</button>
+            </div>
+          </div>
+          <div class="msg-bar">
+            <label style="margin:0;display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer"><input type="checkbox" id="recSelAll" style="width:auto" onchange="toggleAllRecs(this)"> 全选</label>
+            <span class="small">双击任意记录可直接播放录像、查看照片或听录音</span>
+          </div>
+          <div id="evList" style="max-height:460px;overflow-y:auto"><p class="small" style="padding:28px;text-align:center">加载中...</p></div>
+        </div>
+      </section>
+
+      <!-- 4. OCR SCANNER (UNIFIED .dg-shell 1-VIEWPORT LAYOUT) -->
+      <section id="p-ocr" class="hidden">
+        <div class="dg-shell">
+          <div class="dg-left">
+            <div class="card-hd" style="margin-bottom:12px">
+              <div class="card-title">文档画面 <span class="badge blue" id="ocrStateBadge">待机</span></div>
+              <div class="row">
+                <button class="btn" id="ocrPrevBtn" onclick="toggleOcrPreview()">实时预览</button>
+                <button class="btn" id="ocrAutoBtn" onclick="toggleOcrAuto()">自动识别</button>
+              </div>
+            </div>
+            <div class="dg-stage">
+              <div id="ocrImgTip" style="text-align:center;padding:24px">
+                <svg class="ic" style="width:40px;height:40px;margin-bottom:8px;opacity:.55" viewBox="0 0 24 24"><path d="M4 7V4h3M20 7V4h-3M4 17v3h3M20 17v3h-3"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg>
+                <div style="font-size:14px;color:#cbd5e1">将文档、快递单或发票置于镜头前</div>
+              </div>
+              <img id="ocrLiveImg" class="hidden" alt="文档实时预览">
+              <img id="ocrImg" class="hidden" alt="扫描原图">
+            </div>
+            <div class="row" style="margin-top:12px;justify-content:space-between">
+              <div class="row">
+                <button class="btn primary" id="ocrScanBtn" onclick="runOcr()">拍照识别</button>
+                <select id="ocrPreset" style="width:auto;padding:7px 10px;font-size:13px">
+                  <option value="">通用文档</option>
+                  <option value="请提取快递单上的快递公司、运单号、收件人姓名、手机号后四位和地址，输出清晰列表。">快递单</option>
+                  <option value="请提取发票抬头、开票日期、合计金额和税号，输出 Markdown 表格。">发票收据</option>
+                  <option value="请精准识别题目文字并给出清晰的解题思路和答案。">错题整理</option>
+                </select>
+                <label style="margin:0;display:flex;align-items:center;gap:5px;font-size:13px"><input type="checkbox" id="ocrFeishu" style="width:auto"> 推送通知</label>
+                <div class="st-bar" title="选择识别文档的保存位置">
+                  <span>存至</span>
+                  <label><input type="checkbox" id="ocrStEmmc" onchange="saveScopeTargets('ocr')">机身</label>
+                  <label><input type="checkbox" id="ocrStSd" onchange="saveScopeTargets('ocr')">SD卡</label>
+                  <label><input type="checkbox" id="ocrStNas" onchange="saveScopeTargets('ocr')">NAS</label>
+                </div>
+              </div>
+              <button class="btn" onclick="clearOcrResult()">清空</button>
+            </div>
+          </div>
+
+          <div class="dg-right">
+            <div class="card" style="margin-bottom:0;flex:1.35;display:flex;flex-direction:column;min-height:0">
+              <div class="card-hd" style="margin-bottom:10px">
+                <div class="card-title">识别结果 <span class="small" id="ocrLatency"></span></div>
+                <div class="row" style="gap:6px">
+                  <button class="btn sm" onclick="openOcrFull()">全屏</button>
+                  <button class="btn sm" onclick="copyOcr()">复制</button>
+                  <button class="btn sm primary" onclick="downloadOcr()">导出</button>
+                </div>
+              </div>
+              <textarea id="ocrResult" style="flex:1;min-height:140px;resize:none;line-height:1.65" placeholder="识别文本将显示在这里，支持编辑、复制与导出 Markdown..."></textarea>
+            </div>
+
+            <div class="card" style="margin-bottom:0;flex:1;display:flex;flex-direction:column;min-height:0">
+              <div class="card-hd" style="margin-bottom:8px">
+                <div class="card-title">识别历史</div>
+                <div class="row" style="gap:6px">
+                  <input id="ocrHistSearch" placeholder="筛选..." style="width:110px;padding:4px 8px;font-size:12px" oninput="OCR_PAGE=1;renderOcrHistory()">
+                  <button class="btn sm" onclick="loadOcrHistory()">刷新</button>
+                </div>
+              </div>
+              <div id="ocrHistList" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px">
+                <div class="small">暂无识别历史</div>
+              </div>
+              <div id="ocrHistPager" class="row hidden" style="justify-content:space-between;margin-top:8px;padding-top:6px;border-top:1px solid var(--border)">
+                <button class="btn sm" id="ocrPrevPg" onclick="ocrGoPage(-1)">上一页</button>
+                <span class="small" id="ocrPgTxt">1 / 1</span>
+                <button class="btn sm" id="ocrNextPg" onclick="ocrGoPage(1)">下一页</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. AI ASSISTANT (PANELAI 3-COLUMN WORKSPACE) -->
+      <section id="p-agent" class="hidden">
+        <div class="ai-shell">
+          <!-- Left Column -->
+          <div class="ai-left">
+            <button class="ai-new-btn" onclick="newChatSession()">+ 新聊天</button>
+            <input id="aiHistSearch" placeholder="搜索对话历史" style="padding:7px 10px;font-size:12.5px;margin-bottom:10px" oninput="renderSessions()">
+            <button class="ai-nav-btn active" data-aisub="chat" onclick="setAiSub('chat')">
+              <svg class="ic" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> 对话
+            </button>
+            <button class="ai-nav-btn" data-aisub="agents" onclick="setAiSub('agents')">
+              <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/></svg> 智能体
+            </button>
+            <button class="ai-nav-btn" data-aisub="skills" onclick="setAiSub('skills')">
+              <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> 技能包
+            </button>
+            <button class="ai-nav-btn" data-aisub="connectors" onclick="setAiSub('connectors')">
+              <svg class="ic" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg> 连接器 (MCP)
+            </button>
+            <button class="ai-nav-btn" data-aisub="cron" onclick="setAiSub('cron')">
+              <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 定时任务
+            </button>
+
+            <div class="ai-hist">
+              <div class="small" style="padding:0 6px 6px;font-weight:600">最近对话</div>
+              <div id="aiSessionList"><div class="small" style="padding:8px 6px">暂无对话，开始新聊天吧</div></div>
+            </div>
+            <button class="ai-nav-btn" data-aisub="settings" onclick="setAiSub('settings')" style="margin-top:8px;border-top:1px solid var(--border);padding-top:10px;border-radius:0">
+              <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> 助理设置
+            </button>
+          </div>
+
+          <!-- Center Stage -->
+          <div class="ai-center">
+            <!-- Sub 1: Chat -->
+            <div id="aisub-chat" style="display:flex;flex-direction:column;height:100%">
+              <div class="ai-chat-scroll" id="chatBox">
+                <div class="ai-welcome" id="aiWelcome">
+                  <div class="ai-bot-ic"><svg class="ic" style="width:28px;height:28px" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg></div>
+                  <div style="font-size:24px;font-weight:800;margin-bottom:6px">Hi，欢迎使用</div>
+                  <div class="small" style="font-size:14px;margin-bottom:20px">有什么我可以帮您的？</div>
+                  <div class="row" style="justify-content:center;gap:10px">
+                    <button class="ai-pill" onclick="quickAgent('帮我查一下快递什么时候丢的，给我时间点和录像')">查快递什么时候丢的</button>
+                    <button class="ai-pill" onclick="quickAgent('执行全屋一键巡检，汇报门口、设备与存储状态')">全屋一键巡检</button>
+                    <button class="ai-pill" onclick="quickAgent('生成今日门口事件日报并存到文件管理')">生成今日门口日报</button>
+                    <button class="ai-pill" onclick="quickAgent('扫描识别镜头前的文档并存为文件')">扫描文档并存档</button>
+                  </div>
+                </div>
+              </div>
+              <div class="ai-composer-wrap">
+                <div class="ai-composer">
+                  <textarea id="agentInput" placeholder="今天帮你做些什么？直接问：查快递丢失时间 / 全屋巡检 / 总结网页链接..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAgent();}"></textarea>
+                  <div class="ai-comp-bar">
+                    <div class="row">
+                      <select id="aiAgentSel" style="width:auto;padding:5px 10px;font-size:12.5px" onchange="CUR_AGENT=this.value;updateRightPanel(document.querySelectorAll('#chatBox .msg.user').length);renderAiSubViews()"></select>
+                    </div>
+                    <div class="row">
+                      <div class="mpick-wrap">
+                        <button class="btn sm" type="button" onclick="toggleModelPicker()" id="aiModelBtn">选择模型 ▾</button>
+                        <div class="mpick-pop hidden" id="aiModelPop"></div>
+                      </div>
+                      <button class="btn primary sm" onclick="sendAgent()" style="padding:7px 16px">发送</button>
+                    </div>
+                  </div>
+                </div>
+                <div style="text-align:center;margin-top:6px" class="small">AI 生成内容仅供参考，关键操作请核实。</div>
+              </div>
+            </div>
+
+            <!-- Sub 2: Agents -->
+            <div id="aisub-agents" class="ai-subpane hidden">
+              <div class="card-hd"><div class="card-title">智能体角色（一键切换对话人格）</div></div>
+              <div class="wb-list" id="aiAgentsList"></div>
+            </div>
+
+            <!-- Sub 3: Skills -->
+            <div id="aisub-skills" class="ai-subpane hidden">
+              <div class="card-hd"><div class="card-title">内置技能包（按需开关，零额外内存）</div></div>
+              <div class="grid-2" id="aiSkillsGrid"></div>
+            </div>
+
+            <!-- Sub 4: Connectors (MCP / Hermes) -->
+            <div id="aisub-connectors" class="ai-subpane hidden">
+              <div class="card-hd">
+                <div class="card-title">外部连接器（兼容 MCP Server / 远程 Hermes Agent）</div>
+              </div>
+              <p class="small" style="margin-bottom:14px">支持把你电脑或 PanelAI 上的 Hermes Agent / MCP HTTP 服务接入进来，算力放外部、不占板端内存。</p>
+              <div class="card" style="background:var(--card-2)">
+                <div class="grid-3" style="margin-bottom:10px">
+                  <div><label style="margin-top:0">名称</label><input id="connName" placeholder="如：家庭电脑 Hermes"></div>
+                  <div><label style="margin-top:0">协议类型</label><select id="connKind"><option value="mcp">MCP (HTTP/SSE)</option><option value="hermes">Hermes Agent 网关</option><option value="webhook">通用 Webhook</option></select></div>
+                  <div><label style="margin-top:0">接口地址</label><input id="connUrl" placeholder="http://192.168.10.10:3005/mcp"></div>
+                </div>
+                <button class="btn primary sm" onclick="addConnector()">添加连接器</button>
+              </div>
+              <div class="wb-list" id="aiConnList"></div>
+            </div>
+
+            <!-- Sub 5: Cron Jobs -->
+            <div id="aisub-cron" class="ai-subpane hidden">
+              <div class="card-hd"><div class="card-title">后台定时任务（轻量自动运行）</div></div>
+              <div class="wb-list" id="aiCronList"></div>
+            </div>
+
+            <!-- Sub 6: Assistant Settings -->
+            <div id="aisub-settings" class="ai-subpane hidden">
+              <div class="card-hd"><div class="card-title">AI 助理配置</div></div>
+              <label style="margin-top:0">默认对话模型</label>
+              <select id="aiSetModel"></select>
+              <label>全局系统提示词</label>
+              <textarea id="aiSetPrompt" rows="4"></textarea>
+              <div class="row" style="margin-top:14px">
+                <button class="btn primary" onclick="saveAiSettings()">保存助理配置</button>
+                <button class="btn" onclick="go('sources')">去「接口聚合」添加在线大模型 →</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div class="ai-right">
+            <div>
+              <div style="font-size:14px;font-weight:700;margin-bottom:10px">当前对话</div>
+              <div class="kv"><span class="kv-k">角色</span><span class="kv-v" id="aiRightAgent">全屋大管家</span></div>
+              <div class="kv"><span class="kv-k">模型</span><span class="kv-v small" id="aiRightModel">自动选择</span></div>
+              <div class="kv"><span class="kv-k">对话轮数</span><span class="kv-v" id="aiRightTurns">0</span></div>
+              <div class="kv"><span class="kv-k">会话记忆</span><span class="kv-v" id="aiRightMem">0 条</span></div>
+            </div>
+
+            <div style="border:1px solid var(--green-border);background:var(--green-soft);border-radius:12px;padding:12px">
+              <div class="row" style="justify-content:space-between;margin-bottom:4px">
+                <span style="font-size:13px;font-weight:700;color:var(--green)">● 助理运行时正常</span>
+              </div>
+              <div class="small" style="color:var(--text-2);line-height:1.5">内置轻量原生引擎运行中，0 额外常驻进程，不抢占门口 NPU 内存。</div>
+            </div>
+
+            <div>
+              <div style="font-size:13.5px;font-weight:700;margin-bottom:8px">本轮已召唤能力</div>
+              <div id="aiRightTools" class="small">本轮尚未召唤任何能力</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6.5 FILE MANAGER -->
+      <section id="p-files" class="hidden">
+        <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:14px">
+          <div class="kpi-card clickable" id="fmCard-emmc" onclick="selectFileLoc('emmc')">
+            <div class="row" style="justify-content:space-between"><div class="kpi-lbl" style="margin:0">机身内存</div><span class="badge blue" id="fmTag-emmc">点击筛选</span></div>
+            <div class="kpi-val" id="fmEmmc" style="font-size:20px">-</div>
+          </div>
+          <div class="kpi-card clickable" id="fmCard-sdcard" onclick="selectFileLoc('sdcard')">
+            <div class="row" style="justify-content:space-between"><div class="kpi-lbl" style="margin:0">外置 SD 卡</div><span class="badge gray" id="fmTag-sdcard">点击筛选</span></div>
+            <div class="kpi-val" id="fmSd" style="font-size:20px">未插卡</div>
+          </div>
+          <div class="kpi-card clickable" id="fmCard-nas" onclick="selectFileLoc('nas')">
+            <div class="row" style="justify-content:space-between"><div class="kpi-lbl" style="margin:0">NAS 网盘</div><span class="badge gray" id="fmTag-nas">点击筛选</span></div>
+            <div class="kpi-val" id="fmNas" style="font-size:20px">未配置</div>
+          </div>
+        </div>
+        <div class="msg-shell" style="min-height:calc(100vh - 220px)">
+          <div class="msg-top">
+            <div class="msg-tabs">
+              <button class="msg-tab active" data-fkind="all" onclick="loadFiles('all',this)">全部</button>
+              <button class="msg-tab" data-fkind="videos" onclick="loadFiles('videos',this)">录像</button>
+              <button class="msg-tab" data-fkind="snapshots" onclick="loadFiles('snapshots',this)">抓拍</button>
+              <button class="msg-tab" data-fkind="audio" onclick="loadFiles('audio',this)">录音</button>
+              <button class="msg-tab" data-fkind="ocr" onclick="loadFiles('ocr',this)">文档</button>
+            </div>
+            <div class="row" style="padding-bottom:10px;gap:8px">
+              <button class="btn sm hidden" id="fmShowAllLocBtn" onclick="selectFileLoc('all')">查看全部位置</button>
+              <button class="btn sm" id="fmPwdBtn" onclick="openDelPwdModal()">密码锁</button>
+              <button class="btn sm" onclick="syncToSd()">同步至 SD 卡</button>
+              <button class="btn sm primary" onclick="syncNow()">同步至 NAS</button>
+              <button class="btn sm soft-red" onclick="deleteSelectedFiles()">删除</button>
+            </div>
+          </div>
+          <div style="overflow-x:auto;padding:8px 16px 16px;flex:1">
+            <table class="tbl">
+              <thead><tr><th style="width:36px"><input type="checkbox" style="width:auto" onclick="toggleAllFiles(this)"></th><th>文件名</th><th>类型</th><th>位置</th><th>大小</th><th>时间</th><th>操作</th></tr></thead>
+              <tbody id="fileTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. LAN NODES (CONCISE FULL-WIDTH CARD) -->
+      <section id="p-lan" class="hidden">
+        <div class="msg-shell">
+          <div class="msg-top" style="padding-bottom:12px">
+            <div class="card-title">设备列表</div>
+            <div class="row" style="gap:8px">
+              <button class="btn sm" onclick="discoverLan()">扫描设备</button>
+              <button class="btn sm" onclick="scanLan()">刷新</button>
+              <button class="btn sm primary" onclick="openDevModal()">+ 添加</button>
+            </div>
+          </div>
+          <div style="padding:16px 20px;flex:1">
+            <div id="lanDiscoverBox" class="card hidden" style="background:var(--card-2);margin-bottom:14px">
+              <div class="card-hd" style="margin-bottom:10px"><div class="card-title" style="font-size:13.5px">发现的设备（点击添加）</div><button class="btn sm" onclick="document.getElementById('lanDiscoverBox').classList.add('hidden')">收起</button></div>
+              <div id="lanDiscoverList" class="row"></div>
+            </div>
+            <div class="wb-list" id="lanList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. API SOURCES (PURE AI MODEL AGGREGATION, FULL-WIDTH SINGLE CARD) -->
+      <section id="p-sources" class="hidden">
+        <div class="msg-shell">
+          <div class="msg-top" style="padding-bottom:12px">
+            <div class="card-title">模型源</div>
+            <button class="btn sm primary" onclick="openAiDrawer()">+ 添加模型</button>
+          </div>
+          <div class="sys-pane">
+            <div class="sys-sec">
+              <div class="sys-sec-hd"><div class="sys-sec-title">默认模型</div></div>
+              <div class="grid-2" style="margin-bottom:0">
+                <div><label style="margin-top:0">门口视觉默认模型</label><select id="roleVision" onchange="saveRoles()"></select></div>
+                <div><label style="margin-top:0">AI 助理默认模型</label><select id="roleText" onchange="saveRoles()"></select></div>
+              </div>
+            </div>
+
+            <div class="sys-sec">
+              <div class="sys-sec-hd"><div class="sys-sec-title">模型列表</div></div>
+              <div style="overflow-x:auto">
+                <table class="tbl">
+                  <thead><tr><th>模型名称</th><th>来源</th><th>服务地址</th><th>密钥</th><th>操作</th></tr></thead>
+                  <tbody id="modelTbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. MESSAGES (PANELAI CLEAN FULL-SCREEN STYLE) -->
+      <section id="p-messages" class="hidden">
+        <div class="msg-shell">
+          <div class="msg-top">
+            <div class="msg-tabs">
+              <button class="msg-tab active" data-mtab="all" onclick="setMsgTab('all')">全部 <span class="msg-cnt" id="mcAll">0</span></button>
+              <button class="msg-tab" data-mtab="unread" onclick="setMsgTab('unread')">未读 <span class="msg-cnt" id="mcUnread">0</span></button>
+              <button class="msg-tab" data-mtab="alert" onclick="setMsgTab('alert')">告警 <span class="msg-cnt" id="mcAlert">0</span></button>
+              <button class="msg-tab" data-mtab="notice" onclick="setMsgTab('notice')">通知 <span class="msg-cnt" id="mcNotice">0</span></button>
+            </div>
+            <div style="padding-bottom:10px;width:240px;max-width:100%">
+              <input id="msgSearch" placeholder="搜索消息..." style="padding:7px 12px;font-size:13px" oninput="renderMessages()">
+            </div>
+          </div>
+          <div class="msg-bar">
+            <div class="row" style="gap:12px">
+              <label style="margin:0;display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer"><input type="checkbox" id="msgSelAll" style="width:auto" onchange="toggleAllMsgs(this)"> 全选</label>
+              <button class="btn sm" onclick="markSelectedRead()">标为已读</button>
+            </div>
+            <div class="row" style="gap:8px">
+              <button class="btn sm" onclick="markAllRead();renderMessages()">全部标为已读</button>
+              <button class="btn sm primary" onclick="loadMessages()">刷新</button>
+            </div>
+          </div>
+          <div class="msg-list" id="msgCenterList"><p class="small" style="padding:36px;text-align:center">加载中...</p></div>
+          <div class="msg-foot">
+            <span id="msgTotalTxt">共 0 条</span>
+            <span class="small">点击消息可标记已读并跳转查看详情</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. SYSTEM SETTINGS (6 COHESIVE FULL-WIDTH TABS) -->
+      <section id="p-system" class="hidden">
+        <div class="msg-shell">
+          <div class="msg-top">
+            <div class="msg-tabs" style="flex-wrap:wrap">
+              <button class="msg-tab active" data-stab="general" onclick="setSysTab('general')">常规信息</button>
+              <button class="msg-tab" data-stab="network" onclick="setSysTab('network')">网络与连接</button>
+              <button class="msg-tab" data-stab="storage" onclick="setSysTab('storage')">存储配置</button>
+              <button class="msg-tab" data-stab="notify" onclick="setSysTab('notify')">通知与规则</button>
+              <button class="msg-tab" data-stab="power" onclick="setSysTab('power')">屏幕与电源</button>
+              <button class="msg-tab" data-stab="logs" onclick="setSysTab('logs')">运行日志</button>
+            </div>
+          </div>
+
+          <!-- Tab 1: General (Single-column full-width rows) -->
+          <div id="sys-general" class="sys-pane">
+            <div class="sys-sec">
+              <div class="sys-sec-hd"><div class="sys-sec-title">基本设置</div></div>
+              <label style="margin-top:0">设备名称</label>
+              <div class="row">
+                <input id="sysDevName" style="flex:1" placeholder="请输入设备名称">
+                <button class="btn primary" onclick="saveDevName()">保存</button>
+              </div>
+              <label>天气城市 <span class="small" style="font-weight:400">（当前：<span id="sysWeatherNow">-</span>）</span></label>
+              <div class="row">
+                <select id="citySel" style="flex:1">
+                  <option value="auto">按当前 IP 自动定位</option>
+                  <option value="珠海,22.2710,113.5767">珠海</option>
+                  <option value="深圳,22.5431,114.0579">深圳</option>
+                  <option value="广州,23.1291,113.2644">广州</option>
+                  <option value="北京,39.9042,116.4074">北京</option>
+                  <option value="上海,31.2304,121.4737">上海</option>
+                  <option value="杭州,30.2741,120.1551">杭州</option>
+                  <option value="成都,30.5728,104.0668">成都</option>
+                </select>
+                <button class="btn primary" onclick="saveCity()">保存</button>
+              </div>
+            </div>
+
+            <div class="sys-sec">
+              <div class="sys-sec-hd"><div class="sys-sec-title">账号与安全</div></div>
+              <label style="margin-top:0">登录密码</label>
+              <div class="row">
+                <div class="inp-wrap" style="flex:1;margin-bottom:0">
+                  <input id="newPw" type="password" placeholder="输入新密码（至少 6 位）" style="padding:9px 36px 9px 12px">
+                  <button class="inp-eye" type="button" onclick="const i=document.getElementById('newPw');i.type=i.type==='password'?'text':'password'">👁</button>
+                </div>
+                <button class="btn primary" onclick="changePw()">修改密码</button>
+              </div>
+              <label>文件密码锁</label>
+              <div class="kv" style="padding:6px 0">
+                <span class="small" id="sysDelPwdState">未开启（用于保护已加锁文件的解锁与删除）</span>
+                <button class="btn sm" id="sysDelPwdBtn" onclick="openDelPwdModal()">设置密码锁</button>
+              </div>
+              <label>API Token</label>
+              <div class="row">
+                <div class="inp-wrap" style="flex:1;margin-bottom:0">
+                  <input id="apiTokInput" type="password" readonly style="font-family:monospace;padding:9px 36px 9px 12px">
+                  <button class="inp-eye" type="button" title="显示 / 隐藏 Token" onclick="const i=document.getElementById('apiTokInput');i.type=i.type==='password'?'text':'password'">👁</button>
+                </div>
+                <button class="btn" onclick="copyTok()">复制</button>
+                <button class="btn soft-red" onclick="rotateTok()">重置</button>
+              </div>
+            </div>
+
+            <div class="sys-sec">
+              <div class="sys-sec-hd">
+                <div class="sys-sec-title">系统时间</div>
+                <button class="btn sm primary" onclick="syncTimeNow()">在线校准</button>
+              </div>
+              <div class="kv"><span class="kv-k">当前时间</span><span class="kv-v" id="sysTimeTxt">-</span></div>
+              <div class="kv"><span class="kv-k">运行时长</span><span class="kv-v" id="sysUpTxt">-</span></div>
+              <div class="kv"><span class="kv-k">时区</span><span class="kv-v">Asia/Shanghai (UTC+8)</span></div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Network & Connections (WiFi, Tailscale, Bluetooth) -->
+          <div id="sys-network" class="sys-pane hidden">
+            <div class="sys-sec">
+              <div class="sys-sec-hd">
+                <div class="sys-sec-title">WiFi 网络</div>
+                <button class="btn sm primary" onclick="scanWifi()">扫描</button>
+              </div>
+              <div class="kv"><span class="kv-k">当前已连</span><span class="kv-v" id="wifiCurTxt">检测中...</span></div>
+              <div id="wifiList" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"></div>
+              <label>WiFi 名称</label>
+              <input id="wifiSsid" placeholder="点击上方热点或手动输入">
+              <label>WiFi 密码</label>
+              <div class="inp-wrap" style="margin-bottom:0">
+                <input id="wifiPwd" type="password" placeholder="无密码可留空" style="padding:9px 36px 9px 12px">
+                <button class="inp-eye" type="button" onclick="const i=document.getElementById('wifiPwd');i.type=i.type==='password'?'text':'password'">👁</button>
+              </div>
+              <div class="row" style="margin-top:14px">
+                <button class="btn primary" onclick="connectWifi()">连接</button>
+              </div>
+            </div>
+
+            <div class="sys-sec">
+              <div class="sys-sec-hd">
+                <div class="sys-sec-title">远程组网（Tailscale）</div>
+                <div class="row" style="gap:8px">
+                  <button class="btn sm primary" onclick="tailscaleLogin()">扫码登录</button>
+                  <button class="btn sm soft-red" onclick="tailscaleLogout()">退出</button>
+                </div>
+              </div>
+              <div class="kv"><span class="kv-k">连接状态</span><span class="kv-v" id="tsState">检测中...</span></div>
+              <div class="kv"><span class="kv-k">Tailscale IP</span><span class="kv-v" id="tsIp">-</span></div>
+              <div id="tsQrBox" class="hidden" style="margin-top:14px;padding:16px;border:1px solid var(--border);border-radius:12px;background:var(--card-2);text-align:center">
+                <div style="font-size:13.5px;font-weight:600;margin-bottom:10px">手机扫码完成 Tailscale 授权</div>
+                <img id="tsQrImg" alt="Tailscale 授权二维码" style="width:180px;height:180px;border-radius:10px;background:#fff;padding:8px;border:1px solid var(--border)">
+                <div style="margin-top:10px"><a id="tsAuthLink" href="#" target="_blank" class="btn sm primary">打开授权链接</a></div>
+              </div>
+            </div>
+
+            <div class="sys-sec">
+              <div class="sys-sec-hd">
+                <div class="sys-sec-title">蓝牙</div>
+                <button class="btn sm primary" onclick="scanBt()">扫描</button>
+              </div>
+              <div class="kv">
+                <span class="kv-k">允许被其他设备发现</span>
+                <button class="btn sm" id="btDiscBtn" onclick="toggleBtDiscoverable()">已关闭</button>
+              </div>
+              <div class="kv">
+                <span class="kv-k">声音输出</span>
+                <div class="row" style="gap:6px">
+                  <button class="btn sm" id="outLocalBtn" onclick="setAudioOut('local')">本机扬声器</button>
+                  <button class="btn sm" id="outBtBtn" onclick="setAudioOut('bluetooth')">蓝牙设备</button>
+                </div>
+              </div>
+              <div id="btList" style="display:flex;flex-direction:column;gap:8px;margin-top:12px"><span class="small">点击「扫描」查找附近蓝牙设备</span></div>
+            </div>
+          </div>
+
+          <!-- Tab 3: Storage & NAS -->
+          <div id="sys-storage" class="sys-pane hidden">
+            <div class="sys-sec">
+              <div class="sys-sec-hd">
+                <div class="sys-sec-title">按类型配置保存位置</div>
+                <button class="btn sm soft-red" onclick="clearCache()">清理缓存</button>
+              </div>
+              <div style="overflow-x:auto;margin-bottom:14px">
+                <table class="tbl">
+                  <thead><tr><th>内容类型</th><th id="defStEmmcLbl">机身内存</th><th id="defStSdLbl">外置 SD 卡</th><th>NAS / 网盘</th></tr></thead>
+                  <tbody>
+                    <tr><td><b>录像视频</b></td><td><input type="checkbox" id="stVidEmmc" style="width:auto"></td><td><input type="checkbox" id="stVidSd" style="width:auto"></td><td><input type="checkbox" id="stVidNas" style="width:auto"></td></tr>
+                    <tr><td><b>抓拍照片</b></td><td><input type="checkbox" id="stPhoEmmc" style="width:auto"></td><td><input type="checkbox" id="stPhoSd" style="width:auto"></td><td><input type="checkbox" id="stPhoNas" style="width:auto"></td></tr>
+                    <tr><td><b>门口录音</b></td><td><input type="checkbox" id="stAudEmmc" style="width:auto"></td><td><input type="checkbox" id="stAudSd" style="width:auto"></td><td><input type="checkbox" id="stAudNas" style="width:auto"></td></tr>
+                    <tr><td><b>OCR 文档</b></td><td><input type="checkbox" id="stOcrEmmc" style="width:auto"></td><td><input type="checkbox" id="stOcrSd" style="width:auto"></td><td><input type="checkbox" id="stOcrNas" style="width:auto"></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div>
+                <div class="row" style="justify-content:space-between;font-size:12.5px"><span class="kv-k">本地缓存占用</span><span class="kv-v" id="cacheTxt">0 MB / 1500 MB</span></div>
+                <div class="prog"><div id="cacheBar" style="width:2%"></div></div>
+              </div>
+            </div>
+
+            <div class="sys-sec">
+              <div class="sys-sec-hd"><div class="sys-sec-title">NAS / 网盘连接</div></div>
+              <label style="margin-top:0">连接方式</label>
+              <select id="cNasType" onchange="toggleStorageFields()">
+                <option value="none">关闭（仅存本地）</option>
+                <option value="webdav">家庭 NAS（WebDAV）</option>
+                <option value="netdisk">网盘（AList / 坚果云 WebDAV）</option>
+                <option value="smb">家庭 NAS（SMB 挂载目录）</option>
+              </select>
+              <div id="stWebdavFields" class="hidden">
+                <label>WebDAV 地址</label><input id="cWebdavUrl" placeholder="http://192.168.10.2:5005/pineguard">
+                <div class="grid-2" style="margin-bottom:0">
+                  <div><label>用户名</label><input id="cWebdavUser"></div>
+                  <div><label>密码</label><input id="cWebdavPwd" type="password" placeholder="留空不改"></div>
+                </div>
+              </div>
+              <div id="stSmbFields" class="hidden">
+                <label>SMB 挂载路径</label><input id="cSmbPath" placeholder="/mnt/nas/pineguard">
+              </div>
+              <div class="row" style="margin-top:16px">
+                <button class="btn primary" onclick="saveStorageCfg()">保存</button>
+                <button class="btn success" onclick="testSection('storage')">测试连接</button>
+                <button class="btn" onclick="syncNow()">立即同步</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 4: Notifications & Rules -->
+          <div id="sys-notify" class="sys-pane hidden">
+            <div class="sys-sec">
+              <div class="sys-sec-hd"><div class="sys-sec-title">消息推送</div></div>
+              <div class="grid-2" style="margin-bottom:0">
+                <div><label style="margin-top:0">推送渠道</label>
+                  <select id="nChanSel" onchange="toggleNotifyFields()">
+                    <option value="wecom">企业微信机器人</option>
+                    <option value="feishu">飞书机器人</option>
+                    <option value="dingtalk">钉钉机器人</option>
+                  </select>
+                </div>
+                <div><label style="margin-top:0">告警级别</label><select id="cMinRisk"><option value="low">全部</option><option value="medium">中危及以上</option><option value="high">仅高危</option></select></div>
+              </div>
+
+              <div id="nf-wecom">
+                <div class="row" style="justify-content:space-between;margin-top:12px">
+                  <label style="margin:0">企业微信 Webhook（<span id="cWecomMask">未填</span>）</label>
+                  <label style="margin:0;display:flex;align-items:center;gap:5px"><input type="checkbox" id="cWecomOn" style="width:auto"> 启用</label>
+                </div>
+                <input id="cWecomUrl" type="password" placeholder="https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=..." style="margin-top:5px">
+              </div>
+
+              <div id="nf-feishu" class="hidden">
+                <div class="row" style="justify-content:space-between;margin-top:12px">
+                  <label style="margin:0">飞书 Webhook（<span id="cFeishuMask">未填</span>）</label>
+                  <label style="margin:0;display:flex;align-items:center;gap:5px"><input type="checkbox" id="cFeishuOn" style="width:auto"> 启用</label>
+                </div>
+                <input id="cFeishuUrl" type="password" placeholder="https://open.feishu.cn/open-apis/bot/v2/hook/..." style="margin-top:5px">
+              </div>
+
+              <div id="nf-dingtalk" class="hidden">
+                <div class="row" style="justify-content:space-between;margin-top:12px">
+                  <label style="margin:0">钉钉 Webhook（<span id="cDingMask">未填</span>）</label>
+                  <label style="margin:0;display:flex;align-items:center;gap:5px"><input type="checkbox" id="cDingOn" style="width:auto"> 启用</label>
+                </div>
+                <input id="cDingUrl" type="password" placeholder="https://oapi.dingtalk.com/robot/send?access_token=..." style="margin-top:5px">
+              </div>
+            </div>
+
+            <div class="sys-sec">
+              <div class="sys-sec-hd"><div class="sys-sec-title">看护触发规则</div></div>
+              <div class="grid-3" style="margin-bottom:0">
+                <div><label style="margin-top:0">停留触发(秒)</label><input id="cDwell" type="number" value="5"></div>
+                <div><label style="margin-top:0">冷却(秒)</label><input id="cCool" type="number" value="30"></div>
+                <div><label style="margin-top:0">录像时长(秒)</label><input id="cRecSec" type="number" value="15"></div>
+              </div>
+              <div class="row" style="margin-top:16px">
+                <button class="btn primary" onclick="saveNotifyCfg()">保存</button>
+                <button class="btn success" onclick="testSection('notifiers')">发测试消息</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 5: Screen & Power -->
+          <div id="sys-power" class="sys-pane hidden">
+            <div class="sys-sec">
+              <div class="sys-sec-hd"><div class="sys-sec-title">屏幕显示</div></div>
+              <label style="margin-top:0">屏幕亮度：<b id="brightVal">50%</b></label>
+              <input type="range" id="brightRng" min="0" max="100" value="50" oninput="document.getElementById('brightVal').textContent=this.value+'%'" onchange="setBrightness(this.value)" style="padding:0;accent-color:var(--primary)">
+              <label style="margin-top:14px">显示模式 <span class="small" style="font-weight:400">（双击屏幕任意位置即可唤醒进入系统）</span></label>
+              <div class="row" style="margin-top:6px">
+                <button class="btn" id="scrSaver" onclick="setScreenMode('screensaver')">屏保</button>
+                <button class="btn" id="scrOff" onclick="setScreenMode('off')">熄屏</button>
+              </div>
+            </div>
+
+            <div class="sys-sec">
+              <div class="sys-sec-hd"><div class="sys-sec-title">维护与电源</div></div>
+              <div class="row" style="gap:10px">
+                <button class="btn" onclick="freeMem()">清理内存</button>
+                <a class="btn" href="/api/v1/system/backup" download="naodu_config_backup.json">备份配置</a>
+                <button class="btn" onclick="restartSvc()">重启服务</button>
+                <button class="btn soft-red" onclick="rebootBoard()">重启设备</button>
+                <button class="btn soft-red" onclick="shutdownBoard()">安全关机</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 6: Live Terminal Logs -->
+          <div id="sys-logs" class="sys-pane hidden">
+            <div class="term-wrap">
+              <div class="term-hd">
+                <div class="row" style="gap:10px">
+                  <div class="term-dots"><i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#22c55e"></i></div>
+                  <span style="font-family:monospace;font-size:12.5px;color:#94a3b8">root@naodu-hub:~# tail -n 50 /data/pineguard/pineguard.log</span>
+                </div>
+                <button class="btn sm" style="background:#1e293b;border-color:#334155;color:#e2e8f0" onclick="loadSys()">刷新</button>
+              </div>
+              <div class="term-body" id="sysLogs">加载中...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- CENTERED ADD MODEL MODAL (CLEAN & CONCISE) -->
+<div id="aiDrawer" class="modal-mask hidden" onclick="if(event.target===this)closeAiDrawer()">
+  <div class="modal-card" style="max-width:460px">
+    <div class="card-hd" style="margin-bottom:10px">
+      <div class="card-title">添加自定义 API 模型</div>
+      <button class="tb-btn" onclick="closeAiDrawer()">✕</button>
+    </div>
+
+    <label>服务地址 (Base URL)</label>
+    <input id="drUrl" value="https://api.modelbest.cn/v1" placeholder="https://api.modelbest.cn/v1">
+
+    <label>API Key（可选）</label>
+    <div class="inp-wrap" style="margin-bottom:0">
+      <input id="drKey" type="password" placeholder="请输入 API Key" style="padding:9px 36px 9px 12px">
+      <button class="inp-eye" type="button" onclick="const i=document.getElementById('drKey');i.type=i.type==='password'?'text':'password'">👁</button>
+    </div>
+
+    <div class="row" style="justify-content:space-between;margin-top:12px">
+      <label style="margin:0">模型</label>
+      <span class="small" id="drAvailTxt" style="color:var(--green)"></span>
+    </div>
+    <div class="row" style="margin-top:6px">
+      <select id="drModelSel" style="flex:1" disabled><option value="" disabled selected>请先点击「获取」拉取模型</option></select>
+      <button class="btn sm" onclick="fetchDrawerModels()">获取</button>
+      <button class="btn sm" onclick="testDrawerModel()">测试</button>
+    </div>
+
+    <div class="mchk-box" id="drModelChecks">
+      <div class="small">填好地址后点击「获取」拉取模型列表勾选保存</div>
+    </div>
+
+    <div class="row" style="margin-top:16px;justify-content:flex-end">
+      <button class="btn" onclick="closeAiDrawer()">取消</button>
+      <button class="btn primary" onclick="saveDrawerModels()">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- MEDIA PLAYBACK MODAL (VIDEO / PHOTO / AUDIO) -->
+<div id="mediaModal" class="modal-mask hidden" onclick="if(event.target===this)closeMediaModal()">
+  <div class="modal-card" style="max-width:780px">
+    <div class="card-hd" style="margin-bottom:12px">
+      <div class="card-title" id="mmTitle">媒体查看</div>
+      <div class="row" style="gap:6px">
+        <a id="mmDl" class="btn sm primary" download>下载</a>
+        <button class="tb-btn" onclick="closeMediaModal()">✕</button>
+      </div>
+    </div>
+    <div style="background:#000;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:220px">
+      <video id="mmVid" controls playsinline class="hidden" style="width:100%;max-height:62vh;background:#000"></video>
+      <img id="mmImg" class="hidden" style="width:100%;max-height:62vh;object-fit:contain">
+      <div id="mmAudWrap" class="hidden" style="padding:36px 24px;width:100%;text-align:center">
+        <div style="color:#e2e8f0;font-size:14px;margin-bottom:14px" id="mmAudName">门口录音</div>
+        <audio id="mmAud" controls style="width:100%"></audio>
+      </div>
+    </div>
+    <div class="small" id="mmSub" style="margin-top:10px"></div>
+  </div>
+</div>
+
+<!-- DELETE PROTECTION PASSWORD MODAL -->
+<div id="delPwdModal" class="modal-mask hidden" onclick="if(event.target===this)this.classList.add('hidden')">
+  <div class="modal-card" style="max-width:400px">
+    <div class="card-hd"><div class="card-title">文件密码锁</div><button class="tb-btn" onclick="document.getElementById('delPwdModal').classList.add('hidden')">✕</button></div>
+    <p class="small" style="margin-bottom:10px" id="delPwdDesc">设置后，解锁或删除已加锁文件需输入该密码；留空保存即关闭密码锁。</p>
+    <div id="delPwdCurWrap" class="hidden">
+      <label style="margin-top:0">原密码锁</label>
+      <input id="delPwdCur" type="password" placeholder="请输入原密码锁">
+    </div>
+    <label>新密码锁（至少 4 位，留空则关闭）</label>
+    <input id="delPwdNew" type="password" placeholder="输入新密码锁或留空关闭">
+    <div class="row" style="justify-content:flex-end;margin-top:16px">
+      <button class="btn" onclick="document.getElementById('delPwdModal').classList.add('hidden')">取消</button>
+      <button class="btn primary" onclick="saveDelPwd()">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- FULLSCREEN OCR MODAL -->
+<div id="ocrFullModal" class="modal-mask hidden" onclick="if(event.target===this)this.classList.add('hidden')">
+  <div class="modal-card" style="max-width:960px;width:94vw;height:86vh;display:flex;flex-direction:column">
+    <div class="card-hd" style="margin-bottom:10px">
+      <div class="card-title">识别结果（全屏）</div>
+      <div class="row" style="gap:6px">
+        <button class="btn sm" onclick="copyOcr()">复制</button>
+        <button class="btn sm primary" onclick="downloadOcr()">导出</button>
+        <button class="tb-btn" onclick="document.getElementById('ocrFullModal').classList.add('hidden')">✕</button>
+      </div>
+    </div>
+    <textarea id="ocrFullText" style="flex:1;width:100%;resize:none;line-height:1.75;font-size:14.5px;padding:14px" oninput="document.getElementById('ocrResult').value=this.value"></textarea>
+  </div>
+</div>
+
+<!-- MODAL: ADD LAN DEVICE -->
+<div id="devModal" class="modal-mask hidden" onclick="if(event.target===this)closeModals()">
+  <div class="modal-card" style="max-width:440px">
+    <div class="card-hd"><div class="card-title">添加设备</div><button class="tb-btn" onclick="closeModals()">✕</button></div>
+    <label style="margin-top:0">名称</label><input id="dAddName" placeholder="如：书房电脑、客厅电视">
+    <div class="grid-2" style="margin-bottom:0">
+      <div><label>类型</label>
+        <select id="dAddType" onchange="toggleDevModalFields()">
+          <option value="pc">电脑</option>
+          <option value="nas">NAS</option>
+          <option value="tv">电视</option>
+          <option value="appliance">家电</option>
+          <option value="router">路由器</option>
+        </select>
+      </div>
+      <div><label>IP 地址</label><input id="dAddIp" placeholder="192.168.10.x"></div>
+    </div>
+    <div id="dAddPcFields">
+      <label>MAC 地址（远程开机用）</label><input id="dAddMac" placeholder="选填，如 AA:BB:CC:DD:EE:FF">
+      <label>受控端地址（关机/重启/锁屏）</label><input id="dAddAgent" placeholder="选填，如 http://192.168.10.10:8765">
+    </div>
+    <div class="row" style="margin-top:16px;justify-content:flex-end">
+      <button class="btn" onclick="closeModals()">取消</button>
+      <button class="btn primary" onclick="submitAddDevice()">添加</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const PAGE_TITLES = {
+  dashboard:'我的家', workbench:'工作台', doorguard:'门口看护', ocr:'文档扫描',
+  agent:'AI 助理', events:'录像回放', files:'文件管理', lan:'全屋节点', sources:'接口聚合',
+  messages:'消息中心', system:'系统设置'
+};
+const WB_META = [
+  {id:'doorguard', color:'#2563eb', bg:'var(--primary-soft)', title:'门口 AI 看护（YOLO + 多帧 MiniCPM-V）', desc:'本地 NPU 过滤路过，停留超阈值连拍多帧交由大模型理解意图，自动触发录像与分级告警。', page:'doorguard', api:'/api/v1/vision/analyze'},
+  {id:'ocr_scanner', color:'#7c3aed', bg:'var(--purple-soft)', title:'文档与快递 OCR 扫描（MiniCPM-OCR-1.0）', desc:'放快递单、物业通知、发票或错题本到镜头前，一键提取结构化 Markdown 并推送飞书。', page:'ocr', api:'/api/v1/ocr/scan'},
+  {id:'vox_tts', color:'#10b981', bg:'var(--green-soft)', title:'自然语音生成与喊话（VoxCPM2）', desc:'将文字转为自然人声通过板载 1W 扬声器播报，支持远程喊话、下雨提醒与外部 API 调用。', page:'doorguard', api:'/api/v1/tts/speak'},
+  {id:'agent_cpm', color:'#f59e0b', bg:'var(--amber-soft)', title:'AI 助理编排中枢（Agent CPM）', desc:'用自然语言一句话编排中枢全部能力：看门、扫文档、查天气、扫描并控制局域网节点。', page:'agent', api:'/api/v1/agent/run'},
+  {id:'lan_sentinel', color:'#0284c7', bg:'var(--primary-soft)', title:'全屋局域网节点总控与 WOL', desc:'24 小时监控电脑、NAS、电视、热水器在线状态，支持远程 WOL 开机与安全重启。', page:'lan', api:'/api/v1/lan/devices'}
+];
+
+let CFG={}, HEALTH={}, MODULES={}, EVENTS=[], CAM_ON=false, LISTEN_ON=false, REC_ON=false, FILE_KIND='all', FILE_LOC='all', WB_FILTER='all';
+
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.style.display='block'; setTimeout(()=>t.style.display='none',2800); }
+function closeModals(){ document.getElementById('aiDrawer')?.classList.add('hidden'); document.getElementById('devModal')?.classList.add('hidden'); }
+
+function initTheme(){
+  const saved=localStorage.getItem('pg_theme')||'light';
+  document.documentElement.setAttribute('data-theme', saved);
+  updateThemeIcon(saved);
+  if(localStorage.getItem('pg_sb_collapsed')==='1') document.getElementById('sidebar').classList.add('collapsed');
+}
+function updateThemeIcon(t){
+  document.getElementById('themeBtn').innerHTML = t==='dark'
+    ? '<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>'
+    : '<svg class="ic" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+}
+function toggleTheme(){ const next=(document.documentElement.getAttribute('data-theme')||'light')==='dark'?'light':'dark'; document.documentElement.setAttribute('data-theme',next); localStorage.setItem('pg_theme',next); updateThemeIcon(next); }
+function toggleSidebar(){ const sb=document.getElementById('sidebar'); if(window.innerWidth<=768){sb.classList.toggle('mobile-open');return;} sb.classList.toggle('collapsed'); localStorage.setItem('pg_sb_collapsed',sb.classList.contains('collapsed')?'1':'0'); }
+function toggleNotifPop(force){ const p=document.getElementById('notifPop'); document.getElementById('userPop').classList.add('hidden'); if(typeof force==='boolean') p.classList.toggle('hidden',!force); else p.classList.toggle('hidden'); }
+function toggleUserPop(force){ const p=document.getElementById('userPop'); document.getElementById('notifPop').classList.add('hidden'); if(typeof force==='boolean') p.classList.toggle('hidden',!force); else p.classList.toggle('hidden'); }
+async function doLogout(){
+  await fetch('/api/v1/auth/logout',{method:'POST',credentials:'same-origin'});
+  toggleUserPop(false);
+  document.getElementById('appWrap').classList.add('hidden');
+  document.getElementById('loginBox').classList.remove('hidden');
+  document.getElementById('pwInput').value='';
+  toast('已安全退出登录');
+}
+async function freeMem(){
+  const d=await api('/api/v1/system/free-mem',{method:'POST'});
+  toast(d.message||'内存已释放');
+  refreshAll();
+}
+
+async function api(path, opts={}){
+  const r=await fetch(path,{credentials:'same-origin',...opts});
+  if(r.status===401){ document.getElementById('loginBox').classList.remove('hidden'); document.getElementById('appWrap').classList.add('hidden'); throw new Error('unauthorized'); }
+  return r.json();
+}
+async function doLogin(){
+  const username=(document.getElementById('userInput')?.value||'naodu').trim();
+  const pw=document.getElementById('pwInput').value;
+  const r=await fetch('/api/v1/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username,password:pw})});
+  const d=await r.json();
+  if(!d.ok){toast(d.error||'账号或密码错误');return;}
+  document.getElementById('loginBox').classList.add('hidden');
+  document.getElementById('appWrap').classList.remove('hidden');
+  initApp();
+}
+
+function go(page){
+  if(page==='events'){ page='doorguard'; setTimeout(()=>document.getElementById('dgRecordsCard')?.scrollIntoView({behavior:'smooth'}), 180); }
+  if(page!=='doorguard' && CAM_ON) toggleCamPreview(false);
+  if(page!=='doorguard' && LISTEN_ON) toggleListen(false);
+  toggleNotifPop(false);
+  document.querySelectorAll('.content section').forEach(s=>s.classList.add('hidden'));
+  document.getElementById('p-'+page).classList.remove('hidden');
+  document.querySelectorAll('.sb-item').forEach(b=>b.classList.toggle('active', b.dataset.page===page));
+  document.getElementById('pageTitle').textContent=PAGE_TITLES[page]||page;
+  document.getElementById('sidebar').classList.remove('mobile-open');
+  if(page!=='ocr'){ toggleOcrAuto(false); toggleOcrPreview(false); }
+  if(page==='dashboard') refreshAll();
+  if(page==='doorguard') loadEvents();
+  if(page==='ocr') loadOcrHistory();
+  if(page==='agent') initAssistantPage();
+  if(page==='workbench') loadWorkbench();
+  if(page==='files') loadFiles(FILE_KIND);
+  if(page==='lan') loadLan();
+  if(page==='sources') loadConfig();
+  if(page==='messages') loadMessages();
+  if(page==='system'){ loadSys(); loadConfig(); }
+}
+
+function toggleCamPreview(forceState){
+  CAM_ON=(typeof forceState==='boolean')?forceState:!CAM_ON;
+  const img=document.getElementById('liveImg'), ph=document.getElementById('camPlaceholder'), btn=document.getElementById('camToggleBtn');
+  if(CAM_ON){ img.src='/api/v1/camera/stream?t='+Date.now(); img.classList.remove('hidden'); ph.classList.add('hidden'); btn.textContent='实时预览'; btn.className='btn primary'; }
+  else{ img.src=''; img.classList.add('hidden'); ph.classList.remove('hidden'); btn.textContent='实时预览'; btn.className='btn'; }
+}
+
+function markAllRead(){
+  const latest=EVENTS.length?EVENTS[0].id:0;
+  localStorage.setItem('pg_read_ev', String(latest));
+  document.getElementById('notifCnt').classList.add('hidden');
+  toast('已全部标为已读');
+}
+
+async function refreshAll(){
+  const [h, ev, lan, mod] = await Promise.all([
+    fetch('/api/v1/health').then(r=>r.json()),
+    api('/api/v1/events?limit=20'),
+    api('/api/v1/lan/devices'),
+    api('/api/v1/modules')
+  ]);
+  HEALTH=h; EVENTS=ev.events||[]; MODULES=mod.modules||{};
+  document.getElementById('topNodeTxt').textContent=`${h.device_name||'脑度中枢'} (${h.ip||'-'})`;
+  document.getElementById('kFps').textContent=(h.fps||0)+' FPS';
+  document.getElementById('kArmBadge').textContent=h.armed?'布防中':'已暂停';
+  document.getElementById('kArmBadge').className='badge '+(h.armed?'green':'gray');
+  document.getElementById('kEvents').textContent=EVENTS.length;
+  const devs=lan.devices||[], onCnt=devs.filter(d=>d.online).length;
+  document.getElementById('kLanCount').textContent=`${onCnt} / ${devs.length}`;
+  document.getElementById('kCache').textContent=(h.cache_mb||0)+' MB';
+  document.getElementById('kNasBadge').textContent=h.nas_status?.ok?(h.nas_status.message||'就绪'):'待配置';
+  document.getElementById('dgStatusBadge').textContent=h.recording?`● 录像中 ${h.recording_sec||0}s`:`${h.fps||0} FPS · 人数 ${h.person_count||0}`;
+  REC_ON=!!h.recording;
+  const rb=document.getElementById('recToggleBtn');
+  if(rb){ rb.textContent=REC_ON?`停止录像 (${h.recording_sec||0}s)`:'录像'; rb.className=REC_ON?'btn soft-red':'btn'; }
+  AUD_REC_ON=!!h.audio_recording;
+  const ab2=document.getElementById('audRecBtn');
+  if(ab2){ ab2.textContent=AUD_REC_ON?`停止录音 (${h.audio_recording_sec||0}s)`:'录音'; ab2.className=AUD_REC_ON?'btn soft-red':'btn'; }
+
+  const lastRead=Number(localStorage.getItem('pg_read_ev')||'0');
+  const unread=EVENTS.filter(e=>e.id>lastRead).length;
+  const badge=document.getElementById('notifCnt');
+  if(unread>0){ badge.textContent=unread>9?'9+':unread; badge.classList.remove('hidden'); } else badge.classList.add('hidden');
+  document.getElementById('notifPopList').innerHTML=EVENTS.length?EVENTS.slice(0,6).map(e=>`
+    <div class="notif-row" onclick="toggleNotifPop(false);go('events')">
+      <div class="row" style="justify-content:space-between;margin-bottom:4px">
+        <span class="badge ${e.risk_level==='high'?'red':(e.risk_level==='medium'?'amber':'blue')}">${e.risk_level.toUpperCase()}</span>
+        <span class="small">${new Date(e.ts*1000).toLocaleTimeString()}</span>
+      </div>
+      <div style="font-size:13px;font-weight:600">${e.behavior||e.event_type}</div>
+      <div class="small" style="margin-top:2px">${e.summary||''}</div>
+    </div>`).join(''):'<div style="padding:20px;text-align:center" class="small">暂无新消息</div>';
+
+  const hw=h.hw||{};
+  document.getElementById('nName').textContent=h.device_name||'-';
+  document.getElementById('nFw').textContent=hw.firmware_ver||'MaixPy v4.12.6';
+  document.getElementById('nIp').textContent=`${h.ip||'-'}${hw.mac?' / '+hw.mac:''}`;
+  document.getElementById('nTs').innerHTML=hw.tailscale_online?`<span class="badge green">${hw.tailscale_ip}</span>`:'<span class="badge gray">未启用</span>';
+  const sig=hw.wifi_signal_dbm!=null?` (${hw.wifi_signal_dbm} dBm)`:'';
+  document.getElementById('nWifi').textContent=(hw.wifi_ssid||'已连接')+sig;
+  const tc=hw.cpu_temp_c;
+  const tb=document.getElementById('nTempBadge');
+  tb.textContent=tc!=null?`${tc} °C`:'正常';
+  tb.className='badge '+(tc!=null&&tc>=65?'amber':'blue');
+
+  const mins=Math.floor((h.uptime_sec||0)/60);
+  document.getElementById('nUp').textContent=mins>=60?`${Math.floor(mins/60)} 小时 ${mins%60} 分`:`${mins} 分钟`;
+  document.getElementById('nWeather').textContent=h.weather?.summary||'暂无天气';
+  const tot=h.memory?.total_mb||447, avail=h.memory?.available_mb||300, used=Math.max(0,tot-avail), pct=Math.round((used/tot)*100);
+  document.getElementById('nMemTxt').textContent=`${used}MB / ${tot}MB (${pct}%)`;
+  document.getElementById('nMemBar').style.width=pct+'%';
+  const dTot=h.disk_total_gb||58, dFree=h.disk_free_gb||49, dUsed=Math.max(0,(dTot-dFree)).toFixed(1), dPct=Math.round(((dTot-dFree)/dTot)*100);
+  document.getElementById('nDiskTxt').textContent=`剩余 ${dFree}GB / ${dTot}GB`;
+  document.getElementById('nDiskBar').style.width=dPct+'%';
+  document.getElementById('nSdTxt').textContent=h.sd_card?.mounted?`SD卡: 可用 ${h.sd_card.free_gb}GB`:'SD卡: 未插卡';
+
+  document.getElementById('dashNodes').innerHTML=devs.length?devs.map(d=>`
+    <div class="node-card ${d.online?'on':'off'}">
+      <div class="row" style="justify-content:space-between;margin-bottom:4px"><b style="font-size:14px">${d.name}</b><span class="dot ${d.online?'on':'off'}"></span></div>
+      <div class="small" style="margin-bottom:8px">${d.ip||'-'}</div>
+      <div class="row" style="justify-content:space-between">
+        <span class="small" style="color:${d.online?'var(--green)':'var(--red)'}">${d.online?'在线':'离线'}</span>
+        ${(d.actions||[]).includes('wol')?`<button class="btn sm" onclick="runDevAct('${d.id}','wol')">唤醒</button>`:''}
+      </div>
+    </div>`).join(''):'<p class="small">暂未添加全屋设备，点击右上角「设备管理」添加</p>';
+
+  document.getElementById('dashAlerts').innerHTML=EVENTS.length?EVENTS.slice(0,4).map(e=>`
+    <div class="kv" style="align-items:center">
+      <div style="min-width:0"><span class="badge ${e.risk_level==='high'?'red':(e.risk_level==='medium'?'amber':'blue')}">${e.risk_level.toUpperCase()}</span> <span style="font-size:13px">${e.summary||e.behavior}</span></div>
+      <div class="row" style="flex-shrink:0">
+        ${e.video_file?`<button class="btn sm primary" onclick="go('events');setTimeout(()=>playVid('${e.video_file}'),250)">播录像</button>`:''}
+        <span class="small">${new Date(e.ts*1000).toLocaleTimeString()}</span>
+      </div>
+    </div>`).join(''):'<p class="small">暂无异常告警</p>';
+
+  document.getElementById('dashMods').innerHTML=WB_META.map(m=>`<div class="kv" style="cursor:pointer" onclick="go('${m.page}')"><span>${m.title.split('（')[0]}</span><span class="dot ${MODULES[m.id]?'on':'off'}"></span></div>`).join('');
+
+  ['mSilent','mSmart','mManual'].forEach(id=>document.getElementById(id).classList.remove('primary'));
+  const mMap={silent:'mSilent',smart:'mSmart',manual:'mManual'};
+  if(mMap[h.audio_mode]) document.getElementById(mMap[h.audio_mode]).classList.add('primary');
+  ['scrSaver','scrOff'].forEach(id=>document.getElementById(id)?.classList.remove('primary'));
+  const sMap={screensaver:'scrSaver',off:'scrOff'};
+  if(sMap[h.screen_mode]) document.getElementById(sMap[h.screen_mode])?.classList.add('primary');
+  if(document.getElementById('spkSlider')){
+    document.getElementById('spkSlider').value=h.speaker_volume??75;
+    document.getElementById('spkVal').textContent=(h.speaker_volume??75)+'%';
+    document.getElementById('micSlider').value=h.mic_gain??65;
+    document.getElementById('micVal').textContent=(h.mic_gain??65)+'%';
+  }
+  const ab=document.getElementById('armToggleBtn');
+  if(ab){ ab.textContent=h.armed?'看护中':'已暂停'; ab.className=h.armed?'btn success':'btn'; }
+  const st=h.storage_targets||{};
+  const dgT=st.doorguard||st.default||['emmc'];
+  const ocrT=st.ocr||st.default||['emmc'];
+  const setChk=(id,v)=>{ const el=document.getElementById(id); if(el) el.checked=!!v; };
+  setChk('dgStEmmc', dgT.includes('emmc')); setChk('dgStSd', dgT.includes('sdcard')); setChk('dgStNas', dgT.includes('nas'));
+  setChk('ocrStEmmc', ocrT.includes('emmc')); setChk('ocrStSd', ocrT.includes('sdcard')); setChk('ocrStNas', ocrT.includes('nas'));
+}
+
+function filterWb(f,btn){ WB_FILTER=f; document.querySelectorAll('.wb-tab').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); renderWb(); }
+async function loadWorkbench(){ const d=await api('/api/v1/modules'); MODULES=d.modules||{}; renderWb(); }
+function renderWb(){
+  const kw=(document.getElementById('wbSearch')?.value||'').toLowerCase();
+  const list=WB_META.filter(m=>(WB_FILTER==='all'||MODULES[m.id])&&(!kw||m.title.toLowerCase().includes(kw)||m.api.toLowerCase().includes(kw)));
+  document.getElementById('wbList').innerHTML=list.map(m=>{
+    const on=!!MODULES[m.id];
+    return `<div class="wb-card ${on?'running':''}">
+      <div class="wb-icon" style="background:${m.bg};color:${m.color}"><svg class="ic" style="width:22px;height:22px" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/></svg></div>
+      <div class="wb-info">
+        <div class="wb-title">${m.title} <span class="badge ${on?'green':'gray'}">${on?'● 运行中':'○ 已停止'}</span></div>
+        <div class="wb-desc">${m.desc}</div>
+        <div class="row"><span class="badge blue">API: ${m.api}</span></div>
+      </div>
+      <div class="wb-actions">
+        <button class="btn" onclick="go('${m.page}')">打开界面</button>
+        <button class="btn ${on?'soft-red':'primary'}" onclick="toggleModule('${m.id}',${!on})">${on?'停止':'启动'}</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+async function toggleModule(id,state){ await api('/api/v1/config/modules',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({[id]:state})}); toast(state?'已启动':'已停止'); loadWorkbench(); }
+
+async function saveVolumes(beep){
+  const sv=Number(document.getElementById('spkSlider').value);
+  const mg=Number(document.getElementById('micSlider').value);
+  await api('/api/v1/audio/volume',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({speaker_volume:sv,mic_gain:mg,test_beep:!!beep})});
+  toast(`音量已更新：外放 ${sv}% / 麦克风 ${mg}%`);
+}
+function setWebListenVol(val){
+  document.getElementById('webVolVal').textContent=val+'%';
+  document.getElementById('liveAudio').volume=Math.max(0,Math.min(1,Number(val)/100));
+}
+async function setAudioMode(mode){ await api('/api/v1/audio/mode',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({audio_mode:mode,test_beep:mode!=='silent'})}); toast(mode==='silent'?'已切换为静音隐蔽':'已开启声音模式（板端已发提示音确认）'); refreshAll(); }
+async function setScreenMode(sm){
+  ['scrSaver','scrOff'].forEach(id=>document.getElementById(id)?.classList.remove('primary'));
+  const sMap={screensaver:'scrSaver',off:'scrOff'};
+  if(sMap[sm]) document.getElementById(sMap[sm])?.classList.add('primary');
+  try{
+    const d=await api('/api/v1/audio/mode',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({audio_mode:HEALTH.audio_mode||'silent',screen_mode:sm})});
+    HEALTH.screen_mode=d.screen_mode||sm;
+    toast(sm==='screensaver'?'已切至屏保（双击屏幕可唤醒）':'已熄屏（双击屏幕可唤醒）');
+  }catch(e){
+    toast('切换失败，请重试');
+  }
+}
+async function saveScopeTargets(scope){
+  const pfx=scope==='ocr'?'ocrSt':'dgSt';
+  const arr=[];
+  if(document.getElementById(pfx+'Emmc')?.checked) arr.push('emmc');
+  if(document.getElementById(pfx+'Sd')?.checked) arr.push('sdcard');
+  if(document.getElementById(pfx+'Nas')?.checked) arr.push('nas');
+  if(!arr.length){
+    document.getElementById(pfx+'Emmc').checked=true;
+    arr.push('emmc');
+    toast('至少保留一个存储位置');
+  }
+  const key=scope==='ocr'?'ocr_targets':'doorguard_targets';
+  await api('/api/v1/config/storage',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({[key]:arr})});
+  const names={emmc:'机身',sdcard:'SD卡',nas:'NAS'};
+  toast('已设为存至：'+arr.map(x=>names[x]).join(' + '));
+}
+async function toggleArm(){ await api('/api/v1/audio/mode',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({audio_mode:HEALTH.audio_mode||'silent',armed:!HEALTH.armed})}); refreshAll(); }
+async function takeSnap(){ const d=await api('/api/v1/camera/snapshot',{method:'POST'}); toast(d.ok?'已抓拍：'+d.snapshot_file:'抓拍失败'); }
+async function toggleRecord(){
+  if(REC_ON){
+    toast('正在停止并合成有声 MP4...');
+    const d=await api('/api/v1/camera/record/stop',{method:'POST'});
+    toast(d.message||'录像已保存');
+  }else{
+    const withAudio=document.getElementById('recWithAudio').checked;
+    const d=await api('/api/v1/camera/record/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({duration_sec:1800,with_audio:withAudio})});
+    toast(d.ok?(withAudio?'开始持续录像（含声音）':'开始持续录像'):'启动失败');
+  }
+  refreshAll();
+}
+function toggleListen(force){
+  LISTEN_ON=(typeof force==='boolean')?force:!LISTEN_ON;
+  const au=document.getElementById('liveAudio'), btn=document.getElementById('listenToggleBtn');
+  if(LISTEN_ON){
+    au.src='/api/v1/audio/stream?t='+Date.now();
+    au.play().catch(()=>toast('请点击页面允许音频播放'));
+    btn.textContent='监听中'; btn.className='btn soft-red';
+    toast('已开启门口实时监听');
+  }else{
+    au.pause(); au.src='';
+    btn.textContent='监听'; btn.className='btn';
+    if(force===undefined) toast('已关闭监听');
+  }
+}
+let PTT_REC=null, PTT_CHUNKS=[], PTT_WAS_LISTEN=false;
+async function startPtt(){
+  if(PTT_REC) return;
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    toast('浏览器在 HTTP 下限制麦克风权限：请用安卓 App 或在 Chrome flags 信任本地址，也可直接用右侧文字喊话');
+    return;
+  }
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    PTT_WAS_LISTEN=LISTEN_ON;
+    if(LISTEN_ON) toggleListen(false);
+    PTT_CHUNKS=[];
+    PTT_REC=new MediaRecorder(stream);
+    PTT_REC.ondataavailable=e=>{ if(e.data && e.data.size>0) PTT_CHUNKS.push(e.data); };
+    PTT_REC.onstop=async()=>{
+      stream.getTracks().forEach(t=>t.stop());
+      const blob=new Blob(PTT_CHUNKS,{type:PTT_REC?.mimeType||'audio/webm'});
+      PTT_REC=null;
+      const btn=document.getElementById('pttBtn');
+      btn.textContent='按住对讲'; btn.className='btn primary';
+      if(blob.size>300){
+        toast('正在发送到门口扬声器...');
+        const r=await fetch('/api/v1/audio/speak',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'audio/webm'},body:blob});
+        const d=await r.json();
+        toast(d.ok?'已送达门口播报':(d.error||'播报失败'));
+      }
+      if(PTT_WAS_LISTEN) toggleListen(true);
+    };
+    PTT_REC.start();
+    const btn=document.getElementById('pttBtn');
+    btn.textContent='松开发送...'; btn.className='btn soft-red';
+  }catch(err){
+    toast('无法打开麦克风：'+err.message);
+  }
+}
+function stopPtt(){ if(PTT_REC && PTT_REC.state==='recording') PTT_REC.stop(); }
+async function playAlert(){ const d=await api('/api/v1/audio/speak',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:'warning'})}); toast(d.message||'已播报'); }
+async function simCall(){ const d=await api('/api/v1/doorbell/call',{method:'POST'}); toast(d.ok?'已触发一键呼叫事件':'失败'); refreshAll(); }
+
+// FILE MANAGER
+function selectFileLoc(loc){
+  FILE_LOC=(FILE_LOC===loc && loc!=='all')?'all':loc;
+  ['emmc','sdcard','nas'].forEach(k=>{
+    document.getElementById('fmCard-'+k)?.classList.toggle('active', FILE_LOC===k);
+    const tg=document.getElementById('fmTag-'+k);
+    if(tg){ tg.textContent=FILE_LOC===k?'当前查看':'点击筛选'; tg.className='badge '+(FILE_LOC===k?'blue':'gray'); }
+  });
+  document.getElementById('fmShowAllLocBtn')?.classList.toggle('hidden', FILE_LOC==='all');
+  loadFiles(FILE_KIND);
+}
+function syncDelPwdUi(){
+  const fmBtn=document.getElementById('fmPwdBtn');
+  if(fmBtn){ fmBtn.textContent=HAS_DEL_PWD?'🔒 密码锁':'密码锁'; fmBtn.className=HAS_DEL_PWD?'btn sm success':'btn sm'; }
+  const evBtn=document.getElementById('evPwdBtn');
+  if(evBtn){ evBtn.textContent=HAS_DEL_PWD?'🔒 密码锁':'密码锁'; evBtn.className=HAS_DEL_PWD?'btn sm success':'btn sm'; }
+  const st=document.getElementById('sysDelPwdState'), sb=document.getElementById('sysDelPwdBtn');
+  if(st) st.innerHTML=HAS_DEL_PWD?'<span class="badge green">已开启</span> 解锁或删除已锁文件需验证密码锁':'未开启（用于保护已加锁文件的解锁与删除）';
+  if(sb) sb.textContent=HAS_DEL_PWD?'修改 / 关闭':'设置密码锁';
+}
+async function loadFiles(kind, tabBtn){
+  FILE_KIND=kind||'all';
+  if(tabBtn){ tabBtn.parentElement.querySelectorAll('.msg-tab').forEach(b=>b.classList.remove('active')); tabBtn.classList.add('active'); }
+  const [d, h] = await Promise.all([api(`/api/v1/files?kind=${FILE_KIND}&location=${FILE_LOC}`), fetch('/api/v1/health').then(r=>r.json())]);
+  HAS_DEL_PWD=!!d.has_delete_password;
+  syncDelPwdUi();
+  document.getElementById('fmEmmc').textContent=`可用 ${h.disk_free_gb||0} GB`;
+  document.getElementById('fmSd').textContent=d.sd_card?.mounted?`可用 ${d.sd_card.free_gb} GB`:'未插卡';
+  document.getElementById('fmNas').textContent=h.nas_configured?(h.nas_status?.ok?'已连接':'异常'):'未配置';
+  const rows=d.files||[];
+  const typeMap={videos:'录像',snapshots:'抓拍',audio:'录音',ocr:'文档'};
+  const locMap={emmc:'机身',sdcard:'SD卡',nas:'NAS'};
+  document.getElementById('fileTbody').innerHTML=rows.length?rows.map(f=>`
+    <tr>
+      <td><input type="checkbox" class="fchk" data-kind="${f.kind}" data-name="${f.name}" style="width:auto" ${f.locked?'disabled':''}></td>
+      <td><b>${f.name}</b> ${f.locked?'<span class="badge amber">已锁</span>':''}</td>
+      <td><span class="badge blue">${typeMap[f.kind]||f.kind}</span></td>
+      <td><span class="badge ${f.location==='nas'?'green':(f.location==='sdcard'?'amber':'gray')}">${locMap[f.location]||f.location}${f.nas_synced&&f.location!=='nas'?' · NAS':''}</span></td>
+      <td>${f.size_kb} KB</td>
+      <td class="small">${new Date(f.mtime*1000).toLocaleString()}</td>
+      <td><div class="row">
+        ${f.url?`<a class="btn sm" href="${f.url}" target="_blank">预览</a><a class="btn sm" href="${f.url}" download>下载</a>`:''}
+        <button class="btn sm" onclick="transferFile('${f.kind}','${f.name}')">转存 NAS</button>
+        ${f.locked?`<button class="btn sm" onclick="unlockFile('${f.kind}','${f.name}')">解锁</button>`:`<button class="btn sm soft-red" onclick="deleteOneFile('${f.kind}','${f.name}')">删除</button>`}
+      </div></td>
+    </tr>`).join(''):'<tr><td colspan="7" class="small" style="text-align:center;padding:28px">暂无文件</td></tr>';
+}
+async function unlockFile(kind, name){
+  let password='';
+  if(HAS_DEL_PWD){
+    password=prompt('已开启删除保护，请输入保护密码以解锁：')||'';
+    if(!password) return;
+  }else if(!confirm(`确认解锁 ${name}？解锁后可删除。`)) return;
+  const d=await api('/api/v1/files/unlock',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,name,password})});
+  if(!d.ok){ toast('❌ '+(d.error||'解锁失败')); return; }
+  toast(d.message||'已解锁');
+  loadFiles(FILE_KIND);
+}
+function getCheckedFiles(){
+  return [...document.querySelectorAll('.fchk:checked')].map(c=>({kind:c.dataset.kind,name:c.dataset.name}));
+}
+async function syncToSd(){
+  const sel=getCheckedFiles();
+  toast(sel.length?`正在同步选中的 ${sel.length} 个文件至 SD 卡...`:'正在同步至 SD 卡...');
+  const d=await api('/api/v1/storage/sync-sd',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({files:sel})});
+  toast(d.ok?(d.message||'同步完成'):('❌ '+(d.error||'同步失败')));
+  if(d.ok) loadFiles(FILE_KIND);
+}
+function toggleAllFiles(el){ document.querySelectorAll('.fchk:not(:disabled)').forEach(c=>c.checked=el.checked); }
+async function deleteOneFile(kind,name){ if(!confirm(`确认删除 ${name}？`)) return; await api('/api/v1/files/delete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({files:[{kind,name}]})}); toast('已删除'); loadFiles(FILE_KIND); }
+async function deleteSelectedFiles(){
+  const items=[...document.querySelectorAll('.fchk:checked')].map(c=>({kind:c.dataset.kind,name:c.dataset.name}));
+  if(!items.length){toast('请先勾选要删除的文件');return;}
+  if(!confirm(`确认删除所选 ${items.length} 个文件？`)) return;
+  const d=await api('/api/v1/files/delete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({files:items})});
+  toast(`已删除 ${d.deleted||0} 个文件`); loadFiles(FILE_KIND);
+}
+async function transferFile(kind,name){
+  toast('正在转存至 NAS / 网盘...');
+  const d=await api('/api/v1/files/transfer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,name})});
+  toast(d.ok?'✅ 已转存至 NAS / 网盘':'❌ '+(d.error||'转存失败'));
+}
+async function analyzeNow(){ toast('连拍 3 帧分析中...'); const d=await api('/api/v1/vision/analyze',{method:'POST'}); toast(`${d.behavior||'识别完成'}：${d.summary||''}`); }
+function fillTts(txt){ document.getElementById('ttsInput').value=txt; }
+async function speakTts(){ const text=document.getElementById('ttsInput').value.trim(); if(!text){toast('请输入播报文字');return;} const engine=document.getElementById('ttsEngine')?.value||'auto'; toast('正在合成语音并播报...'); const d=await api('/api/v1/tts/speak',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,engine})}); toast(d.message||d.error||'完成'); }
+
+let OCR_PREV=false, OCR_AUTO=false, OCR_TIMER=null, OCR_BUSY=false, OCR_LAST_TXT='';
+function toggleOcrPreview(force){
+  OCR_PREV=(typeof force==='boolean')?force:!OCR_PREV;
+  const live=document.getElementById('ocrLiveImg'), snap=document.getElementById('ocrImg'), tip=document.getElementById('ocrImgTip'), btn=document.getElementById('ocrPrevBtn');
+  if(!live||!btn) return;
+  if(OCR_PREV){
+    live.src='/api/v1/camera/stream?t='+Date.now();
+    live.classList.remove('hidden'); snap.classList.add('hidden'); tip.classList.add('hidden');
+    btn.className='btn primary';
+  }else{
+    live.src=''; live.classList.add('hidden');
+    if(!snap.src) tip.classList.remove('hidden');
+    btn.className='btn';
+  }
+}
+function toggleOcrAuto(force){
+  OCR_AUTO=(typeof force==='boolean')?force:!OCR_AUTO;
+  const btn=document.getElementById('ocrAutoBtn'), bdg=document.getElementById('ocrStateBadge');
+  if(OCR_TIMER){ clearInterval(OCR_TIMER); OCR_TIMER=null; }
+  if(!btn) return;
+  if(OCR_AUTO){
+    if(!OCR_PREV) toggleOcrPreview(true);
+    btn.className='btn success'; btn.textContent='自动识别中';
+    if(bdg){ bdg.className='badge green'; bdg.textContent='自动扫描中'; }
+    runOcr(true);
+    OCR_TIMER=setInterval(()=>{ if(OCR_AUTO && !OCR_BUSY) runOcr(true); }, 3500);
+  }else{
+    btn.className='btn'; btn.textContent='自动识别';
+    if(bdg){ bdg.className='badge blue'; bdg.textContent='待机'; }
+  }
+}
+function clearOcrResult(){ document.getElementById('ocrResult').value=''; document.getElementById('ocrLatency').textContent=''; OCR_LAST_TXT=''; }
+async function runOcr(isAuto=false){
+  if(OCR_BUSY) return;
+  OCR_BUSY=true;
+  const bdg=document.getElementById('ocrStateBadge');
+  if(bdg){ bdg.className='badge amber'; bdg.textContent='识别中...'; }
+  try{
+    const d=await api('/api/v1/ocr/scan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:document.getElementById('ocrPreset').value,push_feishu:document.getElementById('ocrFeishu').checked})});
+    if(!OCR_PREV && d.snapshot_url){
+      const img=document.getElementById('ocrImg');
+      img.src=d.snapshot_url+'?t='+Date.now(); img.classList.remove('hidden');
+      document.getElementById('ocrImgTip').classList.add('hidden');
+    }
+    const txt=(d.text||'').trim();
+    if(d.ok){
+      document.getElementById('ocrLatency').textContent=`${d.latency_ms||0} ms`;
+      if(!isAuto){
+        document.getElementById('ocrResult').value=txt;
+        OCR_LAST_TXT=txt;
+        toast('识别完成');
+        loadOcrHistory();
+      }else if(txt && txt!==OCR_LAST_TXT){
+        const cur=document.getElementById('ocrResult').value.trim();
+        document.getElementById('ocrResult').value=cur?(cur+'\n\n---\n\n'+txt):txt;
+        OCR_LAST_TXT=txt;
+        toast('检测到新页面，已自动追加');
+        loadOcrHistory();
+      }
+    }else if(!isAuto){
+      document.getElementById('ocrResult').value='识别失败：'+(d.error||'请先在「接口聚合」配置模型 API Key');
+      document.getElementById('ocrLatency').textContent='失败';
+      toast('识别失败');
+    }
+  }finally{
+    OCR_BUSY=false;
+    if(bdg){ bdg.className=OCR_AUTO?'badge green':'badge blue'; bdg.textContent=OCR_AUTO?'自动扫描中':'待机'; }
+  }
+}
+let OCR_HIST=[], OCR_PAGE=1;
+const OCR_PAGE_SIZE=6;
+function openOcrFull(){
+  const txt=document.getElementById('ocrResult')?.value||'';
+  document.getElementById('ocrFullText').value=txt;
+  document.getElementById('ocrFullModal').classList.remove('hidden');
+}
+function ocrGoPage(delta){
+  OCR_PAGE=Math.max(1, OCR_PAGE+delta);
+  renderOcrHistory();
+}
+async function loadOcrHistory(){
+  const box=document.getElementById('ocrHistList'); if(!box) return;
+  const d=await api('/api/v1/files?kind=ocr');
+  OCR_HIST=d.files||[];
+  OCR_PAGE=1;
+  renderOcrHistory();
+}
+function renderOcrHistory(){
+  const box=document.getElementById('ocrHistList'); if(!box) return;
+  const kw=(document.getElementById('ocrHistSearch')?.value||'').trim().toLowerCase();
+  const filtered=kw?OCR_HIST.filter(f=>f.name.toLowerCase().includes(kw)):OCR_HIST;
+  const totalPages=Math.max(1, Math.ceil(filtered.length/OCR_PAGE_SIZE));
+  if(OCR_PAGE>totalPages) OCR_PAGE=totalPages;
+  const start=(OCR_PAGE-1)*OCR_PAGE_SIZE;
+  const pageItems=filtered.slice(start, start+OCR_PAGE_SIZE);
+  const pager=document.getElementById('ocrHistPager');
+  if(pager){
+    pager.classList.toggle('hidden', filtered.length<=OCR_PAGE_SIZE);
+    document.getElementById('ocrPgTxt').textContent=`${OCR_PAGE} / ${totalPages}`;
+    document.getElementById('ocrPrevPg').disabled=(OCR_PAGE<=1);
+    document.getElementById('ocrNextPg').disabled=(OCR_PAGE>=totalPages);
+  }
+  box.innerHTML=pageItems.length?pageItems.map(f=>`
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border:1px solid var(--border);border-radius:8px;background:var(--card-2)">
+      <div style="min-width:0;flex:1;cursor:pointer" onclick="openOcrHist('${f.name}')">
+        <div style="font-size:12.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${f.name}</div>
+        <div class="small">${new Date(f.mtime*1000).toLocaleString()} · ${f.size_kb} KB</div>
+      </div>
+      <div class="row" style="gap:4px">
+        <a class="btn sm" href="${f.url}" download>下载</a>
+        <button class="btn sm soft-red" onclick="delOcrHist('${f.name}')">删除</button>
+      </div>
+    </div>`).join(''):'<div class="small">暂无识别历史</div>';
+}
+async function openOcrHist(name){
+  const r=await fetch('/api/v1/media/ocr/'+encodeURIComponent(name));
+  if(!r.ok){ toast('读取失败'); return; }
+  const txt=await r.text();
+  document.getElementById('ocrResult').value=txt;
+  document.getElementById('ocrLatency').textContent=name;
+  toast('已加载历史记录');
+}
+async function delOcrHist(name){
+  if(!confirm('确认删除 '+name+'？')) return;
+  await api('/api/v1/files/delete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({files:[{kind:'ocr',name}]})});
+  loadOcrHistory();
+}
+function copyOcr(){ const v=document.getElementById('ocrResult').value; if(!v){toast('暂无内容');return;} navigator.clipboard?.writeText(v); toast('已复制'); }
+function downloadOcr(){ const txt=document.getElementById('ocrResult').value; if(!txt){toast('暂无内容');return;} const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([txt],{type:'text/markdown'})); a.download='naodu_ocr_'+Date.now()+'.md'; a.click(); }
+
+const SKILL_META = [
+  {id:'search_events', name:'录像与事件溯源', desc:'自动翻查快递丢失、小孩回家、可疑人员时间点并附带录像'},
+  {id:'vision_now', name:'门口实时视觉分析', desc:'连拍多帧交由视觉模型理解门口实时场景'},
+  {id:'ocr_now', name:'文档 OCR 扫描存档', desc:'拍摄合同/快递单/发票提取文字存入文件管理'},
+  {id:'web_fetch', name:'网页抓取整理成文档', desc:'后台读取指定网址并提炼为可下载 Markdown 报告'},
+  {id:'daily_brief', name:'门口日报自动汇总', desc:'汇总今日门口事件生成日报并推送飞书'},
+  {id:'house_inspect', name:'全屋一键巡检', desc:'综合检测门口布防、全屋联网节点、天气与空间'},
+  {id:'tts_speak', name:'自然语音播报喊话', desc:'调用 VoxCPM2 合成人声由板载扬声器播报'},
+  {id:'lan_scan', name:'局域网设备扫描', desc:'探测家里电脑、NAS、电视、热水器在线状态'},
+  {id:'device_action', name:'局域网设备控制', desc:'触发电脑 WOL 唤醒、受控端锁屏/重启及家电动作'}
+];
+let AI_CFG={}, AI_SESSIONS=[], CUR_SID='', CUR_AGENT='home_butler', CUR_MODEL='auto', USED_TOOLS=[], DR_SCOPE='local', DR_MODELS=[];
+
+async function initAssistantPage(){
+  const [cRes, sRes] = await Promise.all([api('/api/v1/config'), api('/api/v1/assistant/sessions')]);
+  CFG=cRes.config; AI_CFG=CFG.assistant||{}; AI_SESSIONS=sRes.sessions||[];
+  CUR_MODEL=AI_CFG.default_model||'auto';
+  const provs=CFG.models?.providers||[];
+  const mOpts='<option value="auto">自动选择模型</option>'+provs.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
+  document.getElementById('aiSetModel').innerHTML=mOpts;
+  document.getElementById('aiSetModel').value=CUR_MODEL;
+  document.getElementById('aiSetPrompt').value=AI_CFG.system_prompt||'';
+  renderModelPicker();
+  renderSessions();
+  renderAiSubViews();
+  updateRightPanel(0);
+}
+function toggleModelPicker(force){
+  const p=document.getElementById('aiModelPop');
+  if(typeof force==='boolean') p.classList.toggle('hidden',!force); else p.classList.toggle('hidden');
+}
+function renderModelPicker(){
+  const provs=CFG.models?.providers||[];
+  const curObj=provs.find(p=>p.id===CUR_MODEL);
+  document.getElementById('aiModelBtn').textContent=(curObj?curObj.model:'自动选择')+' ▾';
+  const pop=document.getElementById('aiModelPop');
+  const rows=[
+    {id:'auto', label:'自动选择', scope:'local'},
+    ...provs.map(p=>({id:p.id, label:p.model||p.name, scope:p.scope||(p.kind==='mock'?'local':'cloud')}))
+  ];
+  pop.innerHTML=rows.map(r=>`
+    <div class="mpick-item ${r.id===CUR_MODEL?'active':''}" onclick="selectAiModel('${r.id}')">
+      <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${r.label}</span>
+      <span class="${r.scope==='local'?'tag-local':'tag-cloud'}">${r.scope==='local'?'本地':'外发'}</span>
+    </div>`).join('')+`<div class="mpick-add" onclick="toggleModelPicker(false);openAiDrawer()">+ 添加模型（AI 设置）</div>`;
+}
+function selectAiModel(id){ CUR_MODEL=id; toggleModelPicker(false); renderModelPicker(); updateRightPanel(document.querySelectorAll('#chatBox .msg.user').length); }
+
+function openAiDrawer(){
+  DR_SCOPE='cloud';
+  document.getElementById('drAvailTxt').textContent='';
+  const sel=document.getElementById('drModelSel');
+  sel.innerHTML='<option value="" disabled selected>请先点击「获取」拉取模型</option>';
+  sel.disabled=true;
+  document.getElementById('drModelChecks').innerHTML='<div class="small">填好地址后点击「获取」拉取模型列表勾选保存</div>';
+  document.getElementById('aiDrawer').classList.remove('hidden');
+}
+function closeAiDrawer(){ document.getElementById('aiDrawer').classList.add('hidden'); }
+async function fetchDrawerModels(){
+  const base_url=document.getElementById('drUrl').value.trim(), api_key=document.getElementById('drKey').value.trim();
+  if(!base_url){toast('请先填写服务地址');return;}
+  toast('正在获取模型列表...');
+  const d=await api('/api/v1/models/fetch',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({base_url,api_key})});
+  if(!d.ok){ toast('❌ 获取失败：'+(d.error||'无法连接')); return; }
+  DR_MODELS=d.models||[];
+  document.getElementById('drAvailTxt').textContent=`● ${DR_MODELS.length} 个可用`;
+  const sel=document.getElementById('drModelSel');
+  sel.disabled=!DR_MODELS.length;
+  sel.innerHTML=DR_MODELS.length?DR_MODELS.map(m=>`<option value="${m}">${m}</option>`).join(''):'<option value="" disabled selected>未获取到可用模型</option>';
+  document.getElementById('drModelChecks').innerHTML=DR_MODELS.length?DR_MODELS.map((m,i)=>`
+    <label class="mchk-row" style="margin:0"><input type="checkbox" class="drmchk" value="${m}" ${i<2?'checked':''}> <span>${m}</span></label>`).join(''):'<div class="small">接口未返回模型列表</div>';
+  toast(`获取到 ${DR_MODELS.length} 个可用模型`);
+}
+async function testDrawerModel(){
+  const base_url=document.getElementById('drUrl').value.trim(), api_key=document.getElementById('drKey').value.trim();
+  const model=document.getElementById('drModelSel').value;
+  if(!base_url||!model){toast('请先点击「获取」并选择模型');return;}
+  toast('正在测试模型...');
+  const d=await api('/api/v1/models/test-direct',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({base_url,api_key,model})});
+  toast(d.ok?`✅ 测试通过 (${d.latency_ms}ms)`:`❌ ${d.error||'测试失败'}`);
+}
+async function saveDrawerModels(){
+  const base_url=document.getElementById('drUrl').value.trim(), api_key=document.getElementById('drKey').value.trim();
+  const checked=[...document.querySelectorAll('.drmchk:checked')].map(c=>c.value);
+  if(!checked.length){
+    const single=document.getElementById('drModelSel').value;
+    if(single) checked.push(single);
+  }
+  if(!base_url||!checked.length){toast('请先获取并勾选至少一个模型');return;}
+  const cRes=await api('/api/v1/config');
+  const provs=cRes.config.models.providers||[];
+  for(const m of checked){
+    const pid=(DR_SCOPE==='local'?'loc_':'api_')+m.replace(/[^a-zA-Z0-9_]/g,'_').slice(0,24);
+    const exist=provs.find(p=>p.id===pid);
+    if(exist){ exist.base_url=base_url; exist.model=m; exist.scope=DR_SCOPE; }
+    else provs.push({id:pid, name:m, kind:'openai', scope:DR_SCOPE, base_url, model:m, timeout_sec:12, enabled:true});
+    if(api_key) await api('/api/v1/config/secrets',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({provider_id:pid,api_key})});
+  }
+  await api('/api/v1/config/models',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({providers:provs})});
+  closeAiDrawer();
+  toast(`已保存 ${checked.length} 个模型`);
+  if(!document.getElementById('p-agent').classList.contains('hidden')) initAssistantPage();
+  if(!document.getElementById('p-sources').classList.contains('hidden')) loadConfig();
+}
+function setAiSub(sub){
+  document.querySelectorAll('.ai-nav-btn').forEach(b=>b.classList.toggle('active', b.dataset.aisub===sub));
+  ['chat','agents','skills','connectors','cron','settings'].forEach(k=>document.getElementById('aisub-'+k).classList.toggle('hidden', k!==sub));
+}
+function renderSessions(){
+  const kw=(document.getElementById('aiHistSearch')?.value||'').toLowerCase();
+  const list=AI_SESSIONS.filter(s=>!kw||(s.title||'').toLowerCase().includes(kw));
+  document.getElementById('aiSessionList').innerHTML=list.length?list.map(s=>`
+    <div class="ai-hist-item ${s.id===CUR_SID?'active':''}" onclick="openSession('${s.id}')">
+      <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${s.title||'新对话'}</span>
+      <button class="ai-hist-del" onclick="event.stopPropagation();delSession('${s.id}')">×</button>
+    </div>`).join(''):'<div class="small" style="padding:8px 6px">暂无对话，开始新聊天吧</div>';
+}
+function newChatSession(){
+  CUR_SID=''; USED_TOOLS=[];
+  setAiSub('chat');
+  const box=document.getElementById('chatBox');
+  box.innerHTML=`<div class="ai-welcome" id="aiWelcome">
+    <div class="ai-bot-ic"><svg class="ic" style="width:28px;height:28px" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg></div>
+    <div style="font-size:24px;font-weight:800;margin-bottom:6px">Hi，欢迎使用</div>
+    <div class="small" style="font-size:14px;margin-bottom:20px">有什么我可以帮您的？</div>
+    <div class="row" style="justify-content:center;gap:10px">
+      <button class="ai-pill" onclick="quickAgent('帮我查一下快递什么时候丢的，给我时间点和录像')">查快递什么时候丢的</button>
+      <button class="ai-pill" onclick="quickAgent('执行全屋一键巡检，汇报门口、设备与存储状态')">全屋一键巡检</button>
+      <button class="ai-pill" onclick="quickAgent('生成今日门口事件日报并存到文件管理')">生成今日门口日报</button>
+      <button class="ai-pill" onclick="quickAgent('扫描识别镜头前的文档并存为文件')">扫描文档并存档</button>
+    </div></div>`;
+  renderSessions(); updateRightPanel(0);
+}
+async function openSession(sid){
+  CUR_SID=sid; setAiSub('chat'); renderSessions();
+  const d=await api('/api/v1/assistant/sessions/'+sid);
+  const msgs=d.messages||[];
+  USED_TOOLS=[...new Set(msgs.map(m=>m.tool).filter(t=>t&&t!=='chat'))];
+  const box=document.getElementById('chatBox'); box.innerHTML='';
+  msgs.forEach(m=>appendChatBubble(m.role==='user'?'user':'ai', m.content, m.matched_events, m.doc_url));
+  updateRightPanel(Math.floor(msgs.length/2));
+}
+async function delSession(sid){
+  await api('/api/v1/assistant/sessions/'+sid,{method:'DELETE'});
+  if(CUR_SID===sid) newChatSession();
+  initAssistantPage();
+}
+function appendChatBubble(role, text, matched, docUrl){
+  const w=document.getElementById('aiWelcome'); if(w) w.remove();
+  const box=document.getElementById('chatBox');
+  const evCards=(matched||[]).length?`<div style="margin-top:10px;display:flex;flex-direction:column;gap:8px">${matched.map(e=>`
+    <div style="display:flex;gap:10px;align-items:center;padding:8px;border-radius:8px;background:var(--card-2);border:1px solid var(--border)">
+      ${e.snapshot_url?`<img src="${e.snapshot_url}" style="width:76px;height:54px;object-fit:cover;border-radius:6px;cursor:pointer" onclick="window.open('${e.snapshot_url}')">`:''}
+      <div style="flex:1;min-width:0"><div style="font-size:12.5px;font-weight:700">${new Date(e.ts*1000).toLocaleString()} · ${e.behavior}</div><div class="small">${e.summary||''}</div></div>
+      ${e.video_file?`<button class="btn sm primary" onclick="go('events');setTimeout(()=>playVid('${e.video_file}'),250)">播放录像</button>`:''}
+    </div>`).join('')}</div>`:'';
+  const dlHtml=docUrl?`<div style="margin-top:8px"><a class="btn sm primary" href="${docUrl}" download>下载文档</a> <button class="btn sm" onclick="go('files')">去文件管理</button></div>`:'';
+  box.innerHTML+=`<div class="msg ${role}">${text||''}${evCards}${dlHtml}</div>`;
+  box.scrollTop=box.scrollHeight;
+}
+function updateRightPanel(turns){
+  const agents=AI_CFG.agents||[];
+  const ag=agents.find(a=>a.id===CUR_AGENT)||{name:'全屋大管家'};
+  const agSel=document.getElementById('aiAgentSel');
+  if(agSel){
+    agSel.innerHTML=agents.map(a=>`<option value="${a.id}">${a.name}</option>`).join('');
+    agSel.value=CUR_AGENT;
+  }
+  document.getElementById('aiRightAgent').textContent=ag.name;
+  const curObj=(CFG.models?.providers||[]).find(p=>p.id===CUR_MODEL);
+  document.getElementById('aiRightModel').textContent=curObj?curObj.model:'自动选择';
+  document.getElementById('aiRightTurns').textContent=turns;
+  document.getElementById('aiRightMem').textContent=AI_SESSIONS.length+' 组';
+  document.getElementById('aiRightTools').innerHTML=USED_TOOLS.length?USED_TOOLS.map(t=>`<span class="badge blue" style="margin:2px">${t}</span>`).join(''):'本轮尚未召唤任何能力';
+}
+function quickAgent(t){ setAiSub('chat'); document.getElementById('agentInput').value=t; sendAgent(); }
+async function sendAgent(){
+  const inp=document.getElementById('agentInput'), msg=inp.value.trim(); if(!msg) return; inp.value='';
+  appendChatBubble('user', msg);
+  const modelId=CUR_MODEL||'auto';
+  const d=await api('/api/v1/agent/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:msg,session_id:CUR_SID,agent_id:CUR_AGENT,model_id:modelId})});
+  if(d.session_id && d.session_id!==CUR_SID){ CUR_SID=d.session_id; const sRes=await api('/api/v1/assistant/sessions'); AI_SESSIONS=sRes.sessions||[]; renderSessions(); }
+  if(d.tool && d.tool!=='chat' && !USED_TOOLS.includes(d.tool)) USED_TOOLS.push(d.tool);
+  appendChatBubble('ai', d.reply||'', d.matched_events, d.doc_url);
+  updateRightPanel(document.querySelectorAll('#chatBox .msg.user').length);
+}
+function renderAiSubViews(){
+  const agents=AI_CFG.agents||[];
+  document.getElementById('aiAgentsList').innerHTML=agents.map(a=>`
+    <div class="wb-card ${a.id===CUR_AGENT?'running':''}">
+      <div class="wb-info"><div class="wb-title">${a.name} ${a.id===CUR_AGENT?'<span class="badge green">当前使用</span>':''}</div><div class="wb-desc">${a.desc||''}</div></div>
+      <button class="btn ${a.id===CUR_AGENT?'':'primary'} sm" onclick="CUR_AGENT='${a.id}';setAiSub('chat');updateRightPanel(0);toast('已切换角色：${a.name}')">使用该角色</button>
+    </div>`).join('');
+
+  const sk=AI_CFG.skills||{};
+  document.getElementById('aiSkillsGrid').innerHTML=SKILL_META.map(s=>`
+    <div class="card" style="margin-bottom:0">
+      <div class="row" style="justify-content:space-between;margin-bottom:6px">
+        <b>${s.name}</b>
+        <button class="btn sm ${sk[s.id]!==false?'primary':''}" onclick="toggleSkill('${s.id}',${sk[s.id]===false})">${sk[s.id]!==false?'已开启':'已关闭'}</button>
+      </div>
+      <div class="small">${s.desc}</div>
+    </div>`).join('');
+
+  const conns=AI_CFG.connectors||[];
+  document.getElementById('aiConnList').innerHTML=conns.length?conns.map((c,idx)=>`
+    <div class="wb-card running">
+      <div class="wb-info"><div class="wb-title">${c.name} <span class="badge blue">${c.kind.toUpperCase()}</span></div><div class="small">${c.url}</div></div>
+      <div class="wb-actions">
+        <button class="btn sm success" onclick="testConn('${c.url}')">测试</button>
+        <button class="btn sm soft-red" onclick="delConn(${idx})">移除</button>
+      </div>
+    </div>`).join(''):'<p class="small">暂未接入外部 MCP 或 Hermes 连接器</p>';
+
+  const crons=AI_CFG.cron_jobs||[];
+  document.getElementById('aiCronList').innerHTML=crons.map((j,idx)=>`
+    <div class="wb-card ${j.enabled?'running':''}">
+      <div class="wb-info">
+        <div class="wb-title">${j.name} <span class="badge blue">每天 ${j.time}</span></div>
+        <div class="small">上次执行：${j.last_run||'尚未执行'}</div>
+      </div>
+      <div class="wb-actions">
+        <button class="btn sm primary" onclick="runCronNow('${j.id}')">立即执行</button>
+        <button class="btn sm ${j.enabled?'soft-red':''}" onclick="toggleCron(${idx},${!j.enabled})">${j.enabled?'停用':'启用'}</button>
+      </div>
+    </div>`).join('');
+}
+async function toggleSkill(id,val){ const sk={...(AI_CFG.skills||{}),[id]:val}; await api('/api/v1/config/assistant',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({skills:sk})}); toast(val?'技能已开启':'技能已关闭'); initAssistantPage(); }
+async function addConnector(){
+  const name=document.getElementById('connName').value.trim(), kind=document.getElementById('connKind').value, url=document.getElementById('connUrl').value.trim();
+  if(!name||!url){toast('请填写名称和地址');return;}
+  const list=[...(AI_CFG.connectors||[]),{id:'c_'+Date.now(),name,kind,url,enabled:true}];
+  await api('/api/v1/config/assistant',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({connectors:list})});
+  document.getElementById('connName').value=''; document.getElementById('connUrl').value='';
+  toast('连接器已添加'); initAssistantPage();
+}
+async function delConn(idx){ const list=(AI_CFG.connectors||[]).filter((_,i)=>i!==idx); await api('/api/v1/config/assistant',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({connectors:list})}); initAssistantPage(); }
+async function testConn(url){ toast('测试连接器...'); const d=await api('/api/v1/assistant/connectors/test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url})}); toast(d.ok?`✅ 连通正常 (${d.latency_ms}ms)`:`❌ ${d.error||'连接失败'}`); }
+async function toggleCron(idx,val){ const list=AI_CFG.cron_jobs||[]; if(list[idx]) list[idx].enabled=val; await api('/api/v1/config/assistant',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({cron_jobs:list})}); initAssistantPage(); }
+async function runCronNow(id){ toast('正在执行定时任务...'); const d=await api(`/api/v1/assistant/cron/${id}/run`,{method:'POST'}); toast(d.message||'执行完成'); initAssistantPage(); }
+async function saveAiSettings(){ await api('/api/v1/config/assistant',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({default_model:document.getElementById('aiSetModel').value,system_prompt:document.getElementById('aiSetPrompt').value})}); toast('助理配置已保存'); initAssistantPage(); }
+
+let EV_CACHE=[], EV_CUR=null, HAS_DEL_PWD=false, EV_LIVE=false;
+function toggleEvLive(force){
+  EV_LIVE=(typeof force==='boolean')?force:!EV_LIVE;
+  const live=document.getElementById('evLiveImg'), p=document.getElementById('vidPlayer'), img=document.getElementById('evSnapPreview'), emp=document.getElementById('evEmptyStage'), btn=document.getElementById('evLiveBtn');
+  if(!live||!btn) return;
+  if(EV_LIVE){
+    p.pause(); p.classList.add('hidden'); img.classList.add('hidden'); emp.classList.add('hidden');
+    live.src='/api/v1/camera/stream?t='+Date.now(); live.classList.remove('hidden');
+    btn.className='btn primary';
+    document.getElementById('evCurTitle').textContent='实时画面预览中';
+    document.getElementById('evCurSub').textContent='点击「开始录像」可直接录制含声音 MP4，双击右侧切换历史回放';
+    document.getElementById('evCurActions').innerHTML='';
+  }else{
+    live.src=''; live.classList.add('hidden');
+    btn.className='btn';
+    if(!EV_CUR) emp.classList.remove('hidden');
+  }
+}
+function openDelPwdModal(){
+  document.getElementById('delPwdCur').value='';
+  document.getElementById('delPwdNew').value='';
+  document.getElementById('delPwdCurWrap').classList.toggle('hidden', !HAS_DEL_PWD);
+  document.getElementById('delPwdDesc').textContent=HAS_DEL_PWD?'当前已开启删除密码保护。修改或清空保护密码需验证原密码。':'默认未设密码，可直接删除未加锁录像；设密码后需凭密码才能删除或解锁。';
+  document.getElementById('delPwdModal').classList.remove('hidden');
+}
+async function saveDelPwd(){
+  const current_password=document.getElementById('delPwdCur').value.trim();
+  const new_password=document.getElementById('delPwdNew').value.trim();
+  const d=await api('/api/v1/events/delete-password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({current_password,new_password})});
+  if(!d.ok){ toast('❌ '+(d.error||'设置失败')); return; }
+  HAS_DEL_PWD=!!d.has_delete_password;
+  document.getElementById('delPwdModal').classList.add('hidden');
+  HAS_DEL_PWD=!!d.has_delete_password;
+  syncDelPwdUi();
+  toast('✅ '+(d.message||'已更新'));
+  loadEvents();
+  if(!document.getElementById('p-files').classList.contains('hidden')) loadFiles(FILE_KIND);
+}
+async function toggleLongRec(){
+  if(REC_ON){
+    const d=await api('/api/v1/camera/record/stop',{method:'POST'});
+    REC_ON=false; toast(d.message||'录像已停止并保存');
+    setTimeout(()=>{ refreshAll(); loadEvents(); }, 800);
+  }else{
+    const d=await api('/api/v1/camera/record/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({duration_sec:3600,with_audio:true})});
+    REC_ON=true; toast(d.ok?'已开始长期录像（含声音）':'启动失败');
+    refreshAll(); loadEvents();
+  }
+}
+let AUD_REC_ON=false, REC_TAB='all';
+async function toggleAudioRec(){
+  if(AUD_REC_ON){
+    const d=await api('/api/v1/audio/record/stop',{method:'POST'});
+    AUD_REC_ON=false; toast(d.message||'录音已保存');
+    setTimeout(()=>{ refreshAll(); loadEvents(); }, 500);
+  }else{
+    const d=await api('/api/v1/audio/record/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({duration_sec:1800})});
+    if(d.ok){ AUD_REC_ON=true; toast('开始仅声音录制...'); refreshAll(); }
+    else toast('❌ '+(d.error||'录音启动失败'));
+  }
+}
+function setRecTab(t){
+  REC_TAB=t;
+  document.querySelectorAll('#dgRecordsCard .msg-tab').forEach(b=>b.classList.toggle('active', b.dataset.rtab===t));
+  renderEventsList();
+}
+function toggleAllRecs(el){ document.querySelectorAll('.rchk').forEach(c=>c.checked=el.checked); }
+function closeMediaModal(){
+  document.getElementById('mmVid').pause();
+  document.getElementById('mmAud').pause();
+  document.getElementById('mediaModal').classList.add('hidden');
+}
+function openMediaItem(id){
+  const e=EV_CACHE.find(x=>x.id===id); if(!e) return;
+  const v=document.getElementById('mmVid'), img=document.getElementById('mmImg'), aw=document.getElementById('mmAudWrap'), a=document.getElementById('mmAud'), dl=document.getElementById('mmDl');
+  v.pause(); a.pause(); v.classList.add('hidden'); img.classList.add('hidden'); aw.classList.add('hidden');
+  document.getElementById('mmTitle').textContent=(e.locked?'🔒 ':'')+(e.behavior||e.event_type)+' · '+new Date(e.ts*1000).toLocaleString();
+  document.getElementById('mmSub').textContent=(e.summary||'')+'（'+(e.nas_synced?'已同步 NAS':'本地存储')+'）';
+  if(e.event_type==='audio_record' && e.video_file){
+    const u='/api/v1/media/audio/'+e.video_file;
+    aw.classList.remove('hidden'); a.src=u; dl.href=u; document.getElementById('mmAudName').textContent=e.video_file;
+    a.play().catch(()=>{});
+  }else if(e.video_file){
+    const u='/api/v1/media/videos/'+e.video_file;
+    v.onerror=()=>{ document.getElementById('mmSub').textContent='该旧录像编码不被浏览器支持，请点击右上角「下载」本地播放（新录视频已升级为 H.264 网页直播）'; };
+    v.classList.remove('hidden'); v.src=u; v.load(); dl.href=u;
+    v.play().catch(()=>{});
+  }else if(e.snapshot_file){
+    const u='/api/v1/media/snapshots/'+e.snapshot_file;
+    img.classList.remove('hidden'); img.src=u; dl.href=u;
+  }
+  document.getElementById('mediaModal').classList.remove('hidden');
+}
+async function batchDeleteRecs(){
+  const ids=[...document.querySelectorAll('.rchk:checked')].map(c=>Number(c.value));
+  if(!ids.length){ toast('请先勾选要删除的记录'); return; }
+  let password='';
+  if(HAS_DEL_PWD){
+    password=prompt(`已开启删除保护，请输入保护密码以删除所选 ${ids.length} 条记录：`)||'';
+    if(!password) return;
+  }else if(!confirm(`确认删除所选 ${ids.length} 条记录？`)) return;
+  const d=await api('/api/v1/events/batch-delete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ids,password})});
+  if(!d.ok){ toast('❌ '+(d.error||'删除失败')); return; }
+  document.getElementById('recSelAll').checked=false;
+  toast(d.message||'已删除');
+  loadEvents();
+}
+async function loadEvents(){
+  const el=document.getElementById('evList'); if(!el) return;
+  try{
+    const d=await api('/api/v1/events?limit=100');
+    HAS_DEL_PWD=!!d.has_delete_password;
+    const pwdBtn=document.getElementById('evPwdBtn');
+    if(pwdBtn){ pwdBtn.textContent=HAS_DEL_PWD?'🔒 密码保护中':'保护密码'; pwdBtn.className=HAS_DEL_PWD?'btn sm success':'btn sm'; }
+    EV_CACHE=Array.isArray(d.events)?d.events:[];
+    renderEventsList();
+  }catch(err){
+    el.innerHTML='<p class="small" style="padding:28px;text-align:center;color:var(--red)">加载失败，请刷新重试</p>';
+  }
+}
+function renderEventsList(){
+  const el=document.getElementById('evList'); if(!el) return;
+  const vids=EV_CACHE.filter(e=>e.video_file && e.event_type!=='audio_record');
+  const auds=EV_CACHE.filter(e=>e.event_type==='audio_record');
+  const photos=EV_CACHE.filter(e=>!e.video_file && e.snapshot_file);
+  const locks=EV_CACHE.filter(e=>!!e.locked);
+  const setTxt=(id,v)=>{ const n=document.getElementById(id); if(n) n.textContent=v; };
+  setTxt('rcAll', EV_CACHE.length); setTxt('rcVid', vids.length); setTxt('rcPhoto', photos.length); setTxt('rcAud', auds.length); setTxt('rcLock', locks.length);
+
+  let list=EV_CACHE;
+  if(REC_TAB==='video') list=vids;
+  else if(REC_TAB==='photo') list=photos;
+  else if(REC_TAB==='audio') list=auds;
+  else if(REC_TAB==='locked') list=locks;
+
+  if(!list.length){ el.innerHTML='<p class="small" style="padding:36px;text-align:center">暂无记录</p>'; return; }
+  el.innerHTML=list.map(e=>{
+    const isAud=e.event_type==='audio_record';
+    const isVid=!!e.video_file && !isAud;
+    const tag=isAud?'录音':(isVid?'录像':'拍照');
+    const tagCls=isAud?'purple':(isVid?'blue':'green');
+    const thumb=e.snapshot_file?`<img class="ev-thumb" style="width:68px;height:48px" src="/api/v1/media/snapshots/${e.snapshot_file}">`:`<div class="msg-ic ${isAud?'blue':'amber'}" style="width:68px;height:48px">${isAud?'🎙️':'🎬'}</div>`;
+    return `<div class="msg-row" ondblclick="openMediaItem(${e.id})">
+      <input type="checkbox" class="rchk" value="${e.id}" style="width:auto" onclick="event.stopPropagation()">
+      ${thumb}
+      <div style="flex:1;min-width:0">
+        <div class="row" style="gap:8px;margin-bottom:2px">
+          <b style="font-size:13.5px">${e.locked?'🔒 ':''}${e.behavior||e.event_type}</b>
+          <span class="badge ${tagCls}">${tag}</span>
+          <span class="badge ${e.nas_synced?'green':'gray'}">${e.nas_synced?'NAS':'本地'}</span>
+        </div>
+        <div class="small" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${e.summary||''} · ${new Date(e.ts*1000).toLocaleString()}</div>
+      </div>
+      <div class="row" style="gap:6px" onclick="event.stopPropagation()">
+        <button class="btn sm primary" onclick="openMediaItem(${e.id})">${isAud?'播放':(isVid?'播放':'查看')}</button>
+        <button class="btn sm" onclick="toggleLock(${e.id},${e.locked?0:1})">${e.locked?'解锁':'加锁'}</button>
+        <button class="btn sm soft-red" onclick="delEvent(${e.id})">删除</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+function playVid(f){ const hit=EV_CACHE.find(e=>e.video_file===f); if(hit){ openMediaItem(hit.id); return; } loadEvents().then(()=>{ const h2=EV_CACHE.find(e=>e.video_file===f); if(h2) openMediaItem(h2.id); }); }
+async function uploadEvNas(fname, kind='videos'){ toast('正在上传至 NAS / 网盘...'); const d=await api('/api/v1/files/transfer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,name:fname})}); toast(d.ok?'✅ 已上传至 NAS / 网盘':'❌ '+(d.error||'请先在接口聚合配置 NAS')); }
+async function toggleLock(id,locked){
+  let password='';
+  if(!locked && HAS_DEL_PWD){
+    password=prompt('请输入删除保护密码以解锁该录像：')||'';
+    if(!password) return;
+  }
+  const d=await api(`/api/v1/events/${id}/lock`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({locked:!!locked,password})});
+  if(!d.ok){ toast('❌ '+(d.error||'操作失败')); return; }
+  toast(locked?'已加锁防删':'已解锁');
+  loadEvents();
+}
+async function delEvent(id){
+  let password='';
+  if(HAS_DEL_PWD){
+    password=prompt('已开启删除保护，请输入保护密码确认删除：')||'';
+    if(!password) return;
+  }else{
+    if(!confirm('确认删除该条录像与事件记录？')) return;
+  }
+  const d=await api(`/api/v1/events/${id}?password=${encodeURIComponent(password)}`,{method:'DELETE'});
+  if(!d.ok){ toast('❌ '+(d.error||'删除失败')); return; }
+  toast('已删除');
+  loadEvents();
+}
+
+let MSG_LIST=[], MSG_TAB='all';
+function getReadSet(){ try{ return new Set(JSON.parse(localStorage.getItem('pg_read_ids')||'[]')); }catch(e){ return new Set(); } }
+function saveReadSet(s){ localStorage.setItem('pg_read_ids', JSON.stringify([...s].slice(-200))); }
+function isMsgUnread(e){
+  const lastRead=Number(localStorage.getItem('pg_read_ev')||'0');
+  if(e.id<=lastRead) return false;
+  return !getReadSet().has(e.id);
+}
+function isMsgAlert(e){ return e.risk_level==='high' || e.risk_level==='medium' || e.event_type==='doorbell_call' || e.event_type==='person_dwell'; }
+function relTime(ts){
+  const sec=Math.max(0, Math.floor(Date.now()/1000 - ts));
+  if(sec<60) return '刚刚';
+  if(sec<3600) return Math.floor(sec/60)+' 分钟前';
+  if(sec<86400) return Math.floor(sec/3600)+' 小时前';
+  return Math.floor(sec/86400)+' 天前';
+}
+function setMsgTab(t){
+  MSG_TAB=t;
+  document.querySelectorAll('.msg-tab').forEach(b=>b.classList.toggle('active', b.dataset.mtab===t));
+  renderMessages();
+}
+function toggleAllMsgs(el){ document.querySelectorAll('.mchk').forEach(c=>c.checked=el.checked); }
+function markSelectedRead(){
+  const ids=[...document.querySelectorAll('.mchk:checked')].map(c=>Number(c.value));
+  if(!ids.length){ toast('请先勾选消息'); return; }
+  const s=getReadSet(); ids.forEach(id=>s.add(id)); saveReadSet(s);
+  document.getElementById('msgSelAll').checked=false;
+  renderMessages(); refreshAll(); toast('已标为已读');
+}
+function openMsgItem(id, hasVid){
+  const s=getReadSet(); s.add(id); saveReadSet(s);
+  renderMessages(); refreshAll();
+  go('doorguard');
+  setTimeout(()=>{ document.getElementById('dgRecordsCard')?.scrollIntoView({behavior:'smooth'}); if(hasVid) openMediaItem(id); }, 350);
+}
+async function loadMessages(){
+  try{
+    const d=await api('/api/v1/events?limit=80');
+    MSG_LIST=Array.isArray(d.events)?d.events:[];
+    renderMessages();
+  }catch(err){
+    document.getElementById('msgCenterList').innerHTML='<p class="small" style="padding:36px;text-align:center;color:var(--red)">加载失败，请刷新重试</p>';
+  }
+}
+function renderMessages(){
+  const kw=(document.getElementById('msgSearch')?.value||'').trim().toLowerCase();
+  const unreadAll=MSG_LIST.filter(isMsgUnread);
+  const alertAll=MSG_LIST.filter(isMsgAlert);
+  const noticeAll=MSG_LIST.filter(e=>!isMsgAlert(e));
+  document.getElementById('mcAll').textContent=MSG_LIST.length;
+  document.getElementById('mcUnread').textContent=unreadAll.length;
+  document.getElementById('mcAlert').textContent=alertAll.length;
+  document.getElementById('mcNotice').textContent=noticeAll.length;
+
+  let list=MSG_LIST;
+  if(MSG_TAB==='unread') list=unreadAll;
+  else if(MSG_TAB==='alert') list=alertAll;
+  else if(MSG_TAB==='notice') list=noticeAll;
+  if(kw) list=list.filter(e=>((e.behavior||'')+(e.summary||'')+(e.event_type||'')).toLowerCase().includes(kw));
+
+  document.getElementById('msgTotalTxt').textContent=`共 ${list.length} 条`;
+  const box=document.getElementById('msgCenterList');
+  if(!list.length){ box.innerHTML='<p class="small" style="padding:56px 20px;text-align:center">暂无符合条件的消息</p>'; return; }
+  box.innerHTML=list.map(e=>{
+    const unr=isMsgUnread(e), al=isMsgAlert(e);
+    const icCls=e.risk_level==='high'?'red':(al?'amber':'blue');
+    const tagTxt=e.event_type==='doorbell_call'?'呼叫':(al?'告警':'通知');
+    const tagCls=e.risk_level==='high'?'red':(al?'amber':'blue');
+    const svg=al
+      ?'<svg class="ic" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>'
+      :'<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>';
+    return `<div class="msg-row ${unr?'unread':''}" onclick="openMsgItem(${e.id},${e.video_file?'true':'false'})">
+      <input type="checkbox" class="mchk" value="${e.id}" style="width:auto" onclick="event.stopPropagation()">
+      <span class="msg-dot ${unr?'':'read'}"></span>
+      <div class="msg-ic ${icCls}">${svg}</div>
+      <div style="flex:1;min-width:0">
+        <div class="row" style="gap:8px;margin-bottom:3px">
+          <span style="font-size:14px;font-weight:${unr?700:600};color:${unr?'var(--text)':'var(--text-2)'}">${e.behavior||e.event_type}</span>
+          <span class="badge ${tagCls}">${tagTxt}</span>
+        </div>
+        <div class="small" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${e.summary||'点击查看详情'}</div>
+      </div>
+      <span class="small" style="flex-shrink:0">${relTime(e.ts)}</span>
+    </div>`;
+  }).join('');
+}
+
+// LAN NODES CRUD + REAL ARP DISCOVERY
+async function discoverLan(){
+  toast('扫描中...');
+  const d=await api('/api/v1/lan/discover');
+  const box=document.getElementById('lanDiscoverBox'), el=document.getElementById('lanDiscoverList');
+  box.classList.remove('hidden');
+  const list=d.neighbors||[];
+  el.innerHTML=list.length?list.map(n=>`
+    <button class="btn sm" onclick="prefillDev('${n.ip}','${n.mac}')">+ ${n.ip} (${n.mac.slice(-8)})</button>`).join(''):'<span class="small">未发现其他设备</span>';
+}
+function toggleDevModalFields(){
+  const isPc=(document.getElementById('dAddType')?.value||'pc')==='pc';
+  document.getElementById('dAddPcFields')?.classList.toggle('hidden', !isPc);
+}
+function prefillDev(ip,mac){
+  document.getElementById('dAddIp').value=ip;
+  document.getElementById('dAddMac').value=mac;
+  document.getElementById('dAddName').value='';
+  openDevModal();
+}
+async function loadLan(){
+  const d=await api('/api/v1/lan/devices');
+  const devs=d.devices||[];
+  const typeLbl={pc:'电脑',nas:'NAS',tv:'电视',appliance:'家电',router:'路由器'};
+  document.getElementById('lanList').innerHTML=devs.length?devs.map(dev=>`
+    <div class="wb-card ${dev.online?'running':''}">
+      <div class="wb-icon" style="background:var(--primary-soft);color:var(--primary)"><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/></svg></div>
+      <div class="wb-info">
+        <div class="wb-title">${dev.name} <span class="badge ${dev.online?'green':'gray'}">${dev.online?'在线':'离线'}</span> <span class="badge blue">${typeLbl[dev.type]||dev.type||'设备'}</span></div>
+        <div class="small">IP: ${dev.ip}${dev.mac?' · '+dev.mac:''}</div>
+      </div>
+      <div class="wb-actions">
+        ${(dev.actions||[]).map(a=>`<button class="btn sm" onclick="runDevAct('${dev.id}','${a}')">${a==='wol'?'开机':(a==='reboot'?'重启':(a==='shutdown'?'关机':(a==='lock_screen'?'锁屏':a)))}</button>`).join('')}
+        <button class="btn sm soft-red" onclick="deleteDevice('${dev.id}')">移除</button>
+      </div>
+    </div>`).join(''):'<p class="small" style="padding:36px 0;text-align:center">暂无设备，点击「扫描设备」或「+ 添加」</p>';
+}
+function openDevModal(){ toggleDevModalFields(); document.getElementById('devModal').classList.remove('hidden'); }
+async function submitAddDevice(){
+  const name=document.getElementById('dAddName').value.trim(), ip=document.getElementById('dAddIp').value.trim();
+  if(!name||!ip){toast('请填写名称和 IP');return;}
+  const type=document.getElementById('dAddType').value, mac=document.getElementById('dAddMac').value.trim(), agent=document.getElementById('dAddAgent').value.trim();
+  const cfgRes=await api('/api/v1/config'); const list=cfgRes.config.lan_devices||[];
+  const acts = type==='pc' ? (agent?['wol','reboot','shutdown','lock_screen']:['wol']) : [];
+  list.push({id:'dev_'+Date.now(), name, type, ip, mac, broadcast:ip.split('.').slice(0,3).join('.')+'.255', agent_url:agent, actions:acts});
+  await api('/api/v1/config/lan_devices',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(list)});
+  closeModals(); toast('设备节点已添加'); scanLan();
+}
+async function deleteDevice(id){
+  if(!confirm('确认移除该局域网节点？')) return;
+  const cfgRes=await api('/api/v1/config'); const list=(cfgRes.config.lan_devices||[]).filter(d=>d.id!==id);
+  await api('/api/v1/config/lan_devices',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(list)});
+  toast('已移除'); loadLan();
+}
+async function scanLan(){ toast('正在扫描全屋节点...'); await api('/api/v1/lan/scan',{method:'POST'}); loadLan(); }
+async function runDevAct(id,action){ if((action==='shutdown'||action==='reboot')&&!confirm(`确认执行 ${action}？`)) return; const d=await api(`/api/v1/devices/${id}/action`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action})}); toast(d.ok?(d.message||'执行成功'):('失败：'+(d.error||''))); }
+
+// API SOURCES & MULTI-MODEL CRUD
+function setSrcTab(t){
+  document.querySelectorAll('#p-sources .msg-tab').forEach(b=>b.classList.toggle('active', b.dataset.srctab===t));
+  ['models','storage','notify'].forEach(k=>document.getElementById('src-'+k)?.classList.toggle('hidden', k!==t));
+}
+function toggleStorageFields(){
+  const v=document.getElementById('cNasType').value;
+  document.getElementById('stWebdavFields').classList.toggle('hidden', !(v==='webdav'||v==='netdisk'));
+  document.getElementById('stSmbFields').classList.toggle('hidden', v!=='smb');
+}
+function toggleNotifyFields(){
+  const ch=document.getElementById('nChanSel').value;
+  ['wecom','feishu','dingtalk'].forEach(k=>document.getElementById('nf-'+k).classList.toggle('hidden', k!==ch));
+}
+async function loadConfig(){
+  const [d, h] = await Promise.all([api('/api/v1/config'), fetch('/api/v1/health').then(r=>r.json())]);
+  CFG=d.config;
+  const provs=CFG.models.providers||[], roles=CFG.models.roles||{};
+  const opts=provs.map(p=>`<option value="${p.id}">${p.model||p.name}</option>`).join('');
+  document.getElementById('roleVision').innerHTML=opts; document.getElementById('roleVision').value=roles.vision||'mb_vision';
+  document.getElementById('roleText').innerHTML=opts; document.getElementById('roleText').value=roles.text||'mb_text';
+
+  document.getElementById('modelTbody').innerHTML=provs.map(p=>{
+    const sc=p.scope||(p.kind==='mock'?'local':'cloud');
+    return `<tr>
+      <td><b>${p.model||p.name}</b></td>
+      <td><span class="${sc==='local'?'tag-local':'tag-cloud'}">${sc==='local'?'内网/本地':'在线'}</span></td>
+      <td class="small">${p.base_url||'内置'}</td>
+      <td><span class="badge ${p.has_key||p.kind==='mock'?'green':'amber'}">${p.kind==='mock'?'免密钥':(p.api_key_masked||'未填')}</span></td>
+      <td><div class="row" style="gap:6px">
+        ${p.kind!=='mock'?`<button class="btn sm" onclick="editModelKey('${p.id}')">Key</button>`:`<button class="btn sm" style="visibility:hidden" tabindex="-1">Key</button>`}
+        <button class="btn sm success" onclick="testModel('${p.id}')">测试</button>
+        ${!['mb_vision','mb_text','mock_vision'].includes(p.id)?`<button class="btn sm soft-red" onclick="delModel('${p.id}')">删除</button>`:''}
+      </div></td>
+    </tr>`;
+  }).join('');
+
+  const maxMb=CFG.storage.cache_max_mb||1500, usedMb=h.cache_mb||0;
+  document.getElementById('cacheTxt').textContent=`${usedMb} MB / ${maxMb} MB`;
+  document.getElementById('cacheBar').style.width=Math.min(100,Math.round((usedMb/maxMb)*100))+'%';
+  document.getElementById('defStEmmcLbl').textContent=`机身内存 (${h.disk_free_gb||0}GB)`;
+  document.getElementById('defStSdLbl').textContent=h.sd_card?.mounted?`外置 SD 卡 (${h.sd_card.free_gb}GB)`:'外置 SD 卡 (未插卡)';
+  const stT=h.storage_targets||{};
+  const setRow=(pfx, arr)=>{
+    const a=(arr&&arr.length)?arr:['emmc'];
+    const c=(id,v)=>{ const el=document.getElementById(id); if(el) el.checked=!!v; };
+    c(pfx+'Emmc', a.includes('emmc')); c(pfx+'Sd', a.includes('sdcard')); c(pfx+'Nas', a.includes('nas'));
+  };
+  setRow('stVid', stT.videos||stT.default);
+  setRow('stPho', stT.snapshots||stT.default);
+  setRow('stAud', stT.audio||stT.default);
+  setRow('stOcr', stT.ocr||stT.default);
+  document.getElementById('cNasType').value=CFG.storage.nas_type||'none';
+  document.getElementById('cWebdavUrl').value=CFG.storage.webdav_url||'';
+  document.getElementById('cWebdavUser').value=CFG.storage.webdav_user||'';
+  document.getElementById('cSmbPath').value=CFG.storage.smb_mount_path||'/mnt/nas/pineguard';
+  toggleStorageFields();
+
+  document.getElementById('cMinRisk').value=CFG.notifiers.notify_min_risk||'medium';
+  document.getElementById('cWecomOn').checked=!!CFG.notifiers.wecom_enabled;
+  document.getElementById('cWecomMask').textContent=CFG.notifiers.wecom_webhook_masked||'未填';
+  document.getElementById('cFeishuOn').checked=!!CFG.notifiers.feishu_enabled;
+  document.getElementById('cFeishuMask').textContent=CFG.notifiers.feishu_webhook_masked||'未填';
+  document.getElementById('cDingOn').checked=!!CFG.notifiers.dingtalk_enabled;
+  document.getElementById('cDingMask').textContent=CFG.notifiers.dingtalk_webhook_masked||'未填';
+  toggleNotifyFields();
+
+  document.getElementById('cDwell').value=CFG.rules.dwell_sec||5;
+  document.getElementById('cCool').value=CFG.rules.cooldown_sec||30;
+  document.getElementById('cRecSec').value=CFG.rules.record_sec||15;
+}
+async function saveStorageCfg(){
+  const nt=document.getElementById('cNasType').value;
+  const readRow=(pfx)=>{
+    const a=[];
+    if(document.getElementById(pfx+'Emmc')?.checked) a.push('emmc');
+    if(document.getElementById(pfx+'Sd')?.checked) a.push('sdcard');
+    if(document.getElementById(pfx+'Nas')?.checked) a.push('nas');
+    if(!a.length){ a.push('emmc'); const el=document.getElementById(pfx+'Emmc'); if(el) el.checked=true; }
+    return a;
+  };
+  const vT=readRow('stVid'), pT=readRow('stPho'), aT=readRow('stAud'), oT=readRow('stOcr');
+  const anyNas=[...vT,...pT,...aT,...oT].includes('nas');
+  await api('/api/v1/config/storage',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+    local_target:vT.includes('sdcard')&&!vT.includes('emmc')?'sdcard':'emmc',
+    default_targets:vT,
+    video_targets:vT,
+    photo_targets:pT,
+    audio_targets:aT,
+    ocr_targets:oT,
+    auto_upload:anyNas,
+    nas_type:nt==='netdisk'?'webdav':nt,
+    webdav_url:document.getElementById('cWebdavUrl').value.trim(),
+    webdav_user:document.getElementById('cWebdavUser').value.trim(),
+    smb_mount_path:document.getElementById('cSmbPath').value.trim(),
+  })});
+  const pwd=document.getElementById('cWebdavPwd').value;
+  if(pwd){await api('/api/v1/config/secrets',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({webdav_password:pwd})});document.getElementById('cWebdavPwd').value='';}
+  toast('存储配置已保存');
+  refreshAll();
+}
+async function saveNotifyCfg(){
+  await api('/api/v1/config/notifiers',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+    wecom_enabled:document.getElementById('cWecomOn').checked,
+    feishu_enabled:document.getElementById('cFeishuOn').checked,
+    dingtalk_enabled:document.getElementById('cDingOn').checked,
+    notify_min_risk:document.getElementById('cMinRisk').value
+  })});
+  await api('/api/v1/config/rules',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+    dwell_sec:Number(document.getElementById('cDwell').value)||5,
+    cooldown_sec:Number(document.getElementById('cCool').value)||30,
+    record_sec:Number(document.getElementById('cRecSec').value)||15
+  })});
+  const sec={};
+  const wc=document.getElementById('cWecomUrl').value.trim(); if(wc){sec.wecom_webhook=wc;document.getElementById('cWecomUrl').value='';}
+  const fs=document.getElementById('cFeishuUrl').value.trim(); if(fs){sec.feishu_webhook=fs;document.getElementById('cFeishuUrl').value='';}
+  const dt=document.getElementById('cDingUrl').value.trim(); if(dt){sec.dingtalk_webhook=dt;document.getElementById('cDingUrl').value='';}
+  if(Object.keys(sec).length) await api('/api/v1/config/secrets',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(sec)});
+  toast('推送与规则已保存'); loadConfig();
+}
+async function editModelKey(pid){ const k=prompt(`请输入 [${pid}] 的 API Key：`); if(!k) return; await api('/api/v1/config/secrets',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({provider_id:pid,api_key:k.trim()})}); toast('API Key 已保存'); loadConfig(); }
+async function delModel(pid){ if(!confirm(`确认删除模型 ${pid}？`)) return; const provs=(CFG.models.providers||[]).filter(p=>p.id!==pid); await api('/api/v1/config/models',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({providers:provs})}); toast('已删除'); loadConfig(); }
+async function saveRoles(){ await api('/api/v1/config/models',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({roles:{vision:document.getElementById('roleVision').value,text:document.getElementById('roleText').value}})}); toast('默认模型已更新'); }
+async function testModel(pid){ toast('测试中...'); const d=await api('/api/v1/config/test/models',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({provider_id:pid})}); toast(d.ok?`✅ 正常 (${d.latency_ms}ms)`:`❌ ${d.error}`); }
+async function clearCache(){ if(!confirm('确认清理所有未加锁的本地缓存？')) return; const d=await api('/api/v1/storage/clear',{method:'POST'}); toast(`已清理 ${d.removed||0} 个文件`); loadConfig(); }
+async function testSection(sec){ toast('测试中...'); const d=await api('/api/v1/config/test/'+sec,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({})}); toast(d.ok||d.any_ok?'✅ 测试通过':'❌ 失败：'+(d.error||JSON.stringify(d))); }
+async function syncNow(){
+  const sel=getCheckedFiles();
+  toast(sel.length?`正在同步选中的 ${sel.length} 个文件至 NAS...`:'正在同步至 NAS...');
+  const d=await api('/api/v1/storage/sync',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({files:sel})});
+  toast(d.ok?(d.message||'同步完成'):('❌ '+(d.error||'同步失败')));
+}
+
+let BT_DISC=false;
+function setSysTab(t){
+  document.querySelectorAll('#p-system .msg-tab').forEach(b=>b.classList.toggle('active', b.dataset.stab===t));
+  ['general','network','storage','notify','power','logs'].forEach(k=>document.getElementById('sys-'+k)?.classList.toggle('hidden', k!==t));
+}
+async function toggleBtDiscoverable(){
+  const next=!BT_DISC;
+  const d=await api('/api/v1/bluetooth/discoverable',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({enabled:next})});
+  toast(d.ok?(d.message||'已更新'):('❌ '+(d.error||'操作失败')));
+  loadSys();
+}
+async function tailscaleLogin(){
+  toast('正在获取 Tailscale 授权二维码...');
+  const d=await api('/api/v1/system/tailscale/login',{method:'POST'});
+  if(d.ok && d.online){
+    document.getElementById('tsQrBox')?.classList.add('hidden');
+    toast('✅ Tailscale 已在线：'+d.ip);
+    loadSys();
+    return;
+  }
+  if(d.ok && d.auth_url){
+    document.getElementById('tsQrImg').src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='+encodeURIComponent(d.auth_url);
+    document.getElementById('tsAuthLink').href=d.auth_url;
+    document.getElementById('tsQrBox').classList.remove('hidden');
+    toast('请扫码或点击链接完成登录');
+  }else{
+    toast('❌ '+(d.error||'获取授权失败'));
+  }
+}
+async function tailscaleLogout(){
+  if(!confirm('确认退出当前 Tailscale 登录？')) return;
+  const d=await api('/api/v1/system/tailscale/logout',{method:'POST'});
+  document.getElementById('tsQrBox')?.classList.add('hidden');
+  toast(d.ok?(d.message||'已退出'):('❌ '+(d.error||'操作失败')));
+  loadSys();
+}
+// SYSTEM SETTINGS
+async function loadSys(){
+  const [me, sys, bt, wf, fmeta] = await Promise.all([api('/api/v1/auth/me'), api('/api/v1/system/info'), api('/api/v1/bluetooth/status'), api('/api/v1/system/wifi'), api('/api/v1/files?kind=all'), refreshAll()]);
+  HAS_DEL_PWD=!!fmeta?.has_delete_password;
+  syncDelPwdUi();
+  document.getElementById('sysDevName').value=HEALTH.device_name||'脑度中枢 · 玄关';
+  document.getElementById('apiTokInput').value=me.api_token||'';
+  document.getElementById('tsState').innerHTML=sys.tailscale_online?'<span class="badge green">已连接</span>':'<span class="badge gray">未登录</span>';
+  document.getElementById('tsIp').textContent=sys.tailscale_ip||'-';
+  if(sys.tailscale_online) document.getElementById('tsQrBox')?.classList.add('hidden');
+  const wEl=document.getElementById('sysWeatherNow'); if(wEl) wEl.textContent=HEALTH.weather?.summary||'暂无天气';
+  const stEl=document.getElementById('sysTimeTxt'); if(stEl) stEl.textContent=sys.system_time||'-';
+  const upEl=document.getElementById('sysUpTxt'); if(upEl) upEl.textContent=sys.uptime_human||'-';
+  document.getElementById('sysLogs').textContent=sys.logs||'暂无输出';
+  if(wf && wf.ok){
+    document.getElementById('wifiCurTxt').textContent=wf.ssid?`${wf.ssid} (${wf.ip||'-'})`:'未连接';
+    const b=wf.brightness??50;
+    document.getElementById('brightRng').value=b;
+    document.getElementById('brightVal').textContent=b+'%';
+  }
+  renderBtStatus(bt);
+}
+async function scanWifi(){
+  toast('正在扫描附近 WiFi...');
+  const d=await api('/api/v1/system/wifi/scan',{method:'POST'});
+  const list=d.networks||[];
+  document.getElementById('wifiList').innerHTML=list.length?list.map(n=>`
+    <button class="btn sm" onclick="document.getElementById('wifiSsid').value='${n.ssid.replace(/'/g,"\\'")}'">${n.secured?'🔒 ':''}${n.ssid} (${n.signal}dBm)</button>`).join(''):'<span class="small">未扫描到附近 WiFi</span>';
+  toast(`扫描到 ${list.length} 个 WiFi 热点`);
+}
+async function connectWifi(){
+  const ssid=document.getElementById('wifiSsid').value.trim(), password=document.getElementById('wifiPwd').value;
+  if(!ssid){ toast('请输入 WiFi 名称'); return; }
+  if(!confirm(`确认让设备连接 WiFi「${ssid}」？`)) return;
+  const d=await api('/api/v1/system/wifi/connect',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ssid,password})});
+  toast(d.ok?d.message:('❌ '+d.error));
+}
+async function setBrightness(val){
+  const d=await api('/api/v1/system/brightness',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({brightness:Number(val)})});
+  if(d.ok) toast(`屏幕亮度已设为 ${d.brightness}%`);
+}
+async function syncTimeNow(){
+  toast('正在在线校准系统时间...');
+  const d=await api('/api/v1/system/sync-time',{method:'POST'});
+  toast(d.ok?('✅ '+d.message):('❌ '+(d.error||'校时失败')));
+  if(d.ok) loadSys();
+}
+async function restartSvc(){
+  if(!confirm('确认重启脑度中枢服务？约 5 秒恢复。')) return;
+  const d=await api('/api/v1/system/restart-service',{method:'POST'});
+  toast(d.message||'正在重启服务...');
+  setTimeout(()=>location.reload(), 5500);
+}
+async function rebootBoard(){
+  if(!confirm('确认远程重启脑度中枢设备？重启约需 30 秒。')) return;
+  const d=await api('/api/v1/system/reboot',{method:'POST'});
+  toast(d.message||'设备正在重启...');
+}
+async function shutdownBoard(){
+  if(!confirm('确认安全关机？关机后需重新插拔电源才能开机。')) return;
+  const d=await api('/api/v1/system/shutdown',{method:'POST'});
+  toast(d.message||'设备正在安全关机...');
+}
+function renderBtStatus(bt){
+  if(!bt || !bt.ok) return;
+  BT_DISC=!!bt.discoverable;
+  const db=document.getElementById('btDiscBtn');
+  if(db){ db.textContent=BT_DISC?'已开启':'已关闭'; db.className=BT_DISC?'btn sm success':'btn sm'; }
+  document.getElementById('outLocalBtn').className='btn sm '+(bt.audio_output==='local'?'primary':'');
+  document.getElementById('outBtBtn').className='btn sm '+(bt.audio_output==='bluetooth'?'primary':'');
+  const devs=bt.paired||[];
+  if(devs.length){
+    document.getElementById('btList').innerHTML=devs.map(d=>`
+      <div class="kv">
+        <span><b>${d.name}</b> <span class="small">${d.mac}</span> ${d.connected?'<span class="badge green">已连接</span>':''}</span>
+        ${d.connected?`<button class="btn sm soft-red" onclick="discBt('${d.mac}')">断开</button>`:`<button class="btn sm primary" onclick="connBt('${d.mac}')">连接</button>`}
+      </div>`).join('');
+  }
+}
+async function scanBt(){
+  toast('扫描蓝牙设备中...');
+  const d=await api('/api/v1/bluetooth/scan',{method:'POST'});
+  const devs=d.devices||[];
+  document.getElementById('btList').innerHTML=devs.length?devs.map(x=>`
+    <div class="kv">
+      <span><b>${x.name}</b> <span class="small">${x.mac}</span> ${x.connected?'<span class="badge green">已连接</span>':''}</span>
+      ${x.connected?`<button class="btn sm soft-red" onclick="discBt('${x.mac}')">断开</button>`:`<button class="btn sm primary" onclick="connBt('${x.mac}')">连接</button>`}
+    </div>`).join(''):'<span class="small">未发现附近蓝牙设备</span>';
+  toast(`发现 ${devs.length} 个蓝牙设备`);
+}
+async function connBt(mac){ toast('正在连接...'); const d=await api('/api/v1/bluetooth/connect',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mac})}); toast(d.ok?d.message:('❌ '+d.error)); loadSys(); }
+async function discBt(mac){ const d=await api('/api/v1/bluetooth/disconnect',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mac})}); toast(d.message||'已断开'); loadSys(); }
+async function saveGeneralInfo(){
+  const n=document.getElementById('sysDevName').value.trim();
+  if(n) await api('/api/v1/config/device_name',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({device_name:n})});
+  const val=document.getElementById('citySel').value;
+  if(val==='auto'){
+    await api('/api/v1/config/weather',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({auto_locate:true,city:'',latitude:0,longitude:0})});
+  }else{
+    const [city,lat,lon]=val.split(',');
+    await api('/api/v1/config/weather',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({auto_locate:false,city,latitude:Number(lat),longitude:Number(lon)})});
+  }
+  toast('已保存');
+  loadSys();
+}
+async function setAudioOut(mode){ await api('/api/v1/bluetooth/output',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({audio_output:mode})}); toast(mode==='bluetooth'?'声音输出：蓝牙设备':'声音输出：本机扬声器'); loadSys(); }
+async function saveDevName(){ const n=document.getElementById('sysDevName').value.trim(); if(!n) return; await api('/api/v1/config/device_name',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({device_name:n})}); toast('设备名称已保存'); refreshAll(); }
+async function changePw(){ const pw=document.getElementById('newPw').value.trim(); const d=await api('/api/v1/auth/password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({new_password:pw})}); toast(d.ok?'密码已修改':(d.error||'失败')); document.getElementById('newPw').value=''; }
+function copyTok(){ navigator.clipboard?.writeText(document.getElementById('apiTokInput').value); toast('API Token 已复制'); }
+async function rotateTok(){ if(!confirm('重置后安卓 App 需重新登录，确认重置？')) return; const d=await api('/api/v1/auth/rotate-token',{method:'POST'}); document.getElementById('apiTokInput').value=d.api_token||''; toast('API Token 已重置'); }
+async function saveCity(){
+  const val=document.getElementById('citySel').value;
+  if(val==='auto'){
+    await api('/api/v1/config/weather',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({auto_locate:true,city:'',latitude:0,longitude:0})});
+    toast('已切换为按公网 IP 自动定位'); refreshAll(); return;
+  }
+  const [city,lat,lon]=val.split(',');
+  await api('/api/v1/config/weather',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({auto_locate:false,city,latitude:Number(lat),longitude:Number(lon)})});
+  toast(`天气城市已切换为 ${city}`); refreshAll();
+}
+
+async function initApp(){
+  try{
+    const me=await api('/api/v1/auth/me');
+    const u=me.username||'naodu';
+    document.getElementById('topUserName').textContent=u;
+  }catch(e){}
+  await refreshAll();
+  setInterval(()=>{ if(!document.getElementById('p-dashboard').classList.contains('hidden') || REC_ON) refreshAll(); }, 3000);
+}
+
+initTheme();
+(async()=>{ try{ await api('/api/v1/auth/me'); document.getElementById('appWrap').classList.remove('hidden'); initApp(); }catch(e){} })();
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Secrets & local runtime data (NEVER commit!)
+secrets.json
+sessions.json
+.env
+*.db
+*.sqlite
+*.log
+trace.jsonl
+cache/
+media/
+__pycache__/
+*.pyc
+
+# Flutter / Android build artifacts
+android_app/build/
+android_app/.dart_tool/
+android_app/.flutter-plugins*
+android_app/android/.gradle/
+android_app/android/local.properties
