@@ -1,0 +1,99 @@
+{
+  "device_name": "脑度中枢 · 玄关",
+  "port": 8000,
+  "audio_mode": "silent",
+  "audio_output": "local",
+  "bt_speaker_mac": "",
+  "speaker_volume": 75,
+  "mic_gain": 65,
+  "screen_mode": "normal",
+  "screen_brightness": 60,
+  "camera_flip": false,
+  "armed": true,
+  "modules": {
+    "doorguard": true,
+    "ocr_scanner": true,
+    "vox_tts": true,
+    "lan_sentinel": true,
+    "agent_cpm": true,
+    "realtime_o5": false
+  },
+  "rules": {
+    "roi": [0.08, 0.08, 0.84, 0.84],
+    "conf_threshold": 0.45,
+    "dwell_sec": 5.0,
+    "cooldown_sec": 30.0,
+    "record_sec": 15,
+    "quiet_hours": ["22:00", "07:00"],
+    "deterrent_text": "您已进入监控区域，现场画面已录像上传云端保存。"
+  },
+  "models": {
+    "roles": {
+      "vision": "mb_vision",
+      "vision_fallback": "mock_vision",
+      "text": "mb_text"
+    },
+    "providers": [
+      {
+        "id": "mb_vision",
+        "name": "MiniCPM-V-4.7-1B",
+        "kind": "openai",
+        "scope": "cloud",
+        "base_url": "https://api.modelbest.cn/v1",
+        "model": "MiniCPM-V-4.7-1B",
+        "timeout_sec": 10,
+        "enabled": true
+      },
+      {
+        "id": "mb_text",
+        "name": "MiniCPM5-2B",
+        "kind": "openai",
+        "scope": "cloud",
+        "base_url": "https://api.modelbest.cn/v1",
+        "model": "MiniCPM5-2B",
+        "timeout_sec": 8,
+        "enabled": true
+      },
+      {
+        "id": "mock_vision",
+        "name": "板端离线兜底",
+        "kind": "mock",
+        "scope": "local",
+        "base_url": "",
+        "model": "local-fallback",
+        "timeout_sec": 1,
+        "enabled": true
+      }
+    ]
+  },
+  "storage": {
+    "local_target": "emmc",
+    "default_targets": ["emmc"],
+    "video_targets": [],
+    "photo_targets": [],
+    "audio_targets": [],
+    "ocr_targets": [],
+    "cache_max_mb": 1500,
+    "nas_type": "none",
+    "webdav_url": "",
+    "webdav_user": "",
+    "smb_mount_path": "/mnt/nas/pineguard",
+    "auto_upload": false,
+    "delete_local_after_upload": false
+  },
+  "notifiers": {
+    "feishu_enabled": false,
+    "wecom_enabled": false,
+    "dingtalk_enabled": false,
+    "notify_min_risk": "medium"
+  },
+  "weather": {
+    "enabled": true,
+    "auto_locate": true,
+    "city": "",
+    "latitude": 0.0,
+    "longitude": 0.0,
+    "rain_voice_remind": true
+  },
+  "lan_devices": []
+}
