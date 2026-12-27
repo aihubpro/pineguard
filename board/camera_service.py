@@ -101,6 +101,7 @@ class CameraService:
         self._disp_lock = threading.Lock()
         self._waking_screen = False
         self._touch_thread: Optional[threading.Thread] = None
+        self._active_call: Dict[str, Any] = {"active": False, "event_id": 0, "ts": 0.0, "snapshot": ""}
         self._fonts: Dict[int, Any] = {}
         self._font_path: Optional[str] = next((p for p in CN_FONT_PATHS if os.path.exists(p)), None)
         self.weather_getter: Optional[Callable[[], Dict[str, Any]]] = None
@@ -271,9 +272,20 @@ class CameraService:
             self.db.update_event(ev_id, {"summary": f"手动录像完成（时长 {dur} 秒）"})
         return {"ok": True, "event_id": ev_id, "duration_sec": dur, "message": f"录像已停止并保存（{dur} 秒）"}
 
+    def get_active_call(self) -> Dict[str, Any]:
+        c = dict(self._active_call)
+        if c.get("active") and (time.time() - float(c.get("ts", 0))) > 90.0:
+            self._active_call["active"] = False
+            c["active"] = False
+        return c
+
+    def hangup_doorbell_call(self) -> Dict[str, Any]:
+        self._active_call["active"] = False
+        return {"ok": True, "message": "已挂断通话"}
+
     def trigger_doorbell_call(self) -> Dict[str, Any]:
         now = time.time()
-        if now - self._last_call_ts < 8.0:
+        if now - self._last_call_ts < 6.0:
             return {"ok": True, "message": "呼叫已发送，请稍候"}
         self._last_call_ts = now
         jpg = self.get_latest_jpeg()
@@ -287,14 +299,16 @@ class CameraService:
                 "risk_level": "high",
                 "person_type": "family_or_visitor",
                 "behavior": "门口一键呼叫家长",
-                "summary": "门口屏幕触发了【一键呼叫家长】，请尽快打开 App 查看画面并对讲！",
+                "summary": "门口屏幕触发了【一键呼叫家长】，请尽快接听实时对话！",
                 "snapshot_file": snap,
                 "locked": True,
                 "audio_action": pol["audio_action"],
                 "trace": {"policy": pol},
             }
         )
+        self._active_call = {"active": True, "event_id": ev_id, "ts": now, "snapshot": snap}
         self._start_recording(ev_id, int(cfg.get("rules", {}).get("record_sec", 15)))
+        threading.Thread(target=self.play_beep_or_alert, daemon=True).start()
         threading.Thread(
             target=self._notify_async,
             args=(ev_id,),
@@ -481,8 +495,9 @@ class CameraService:
             draw.text((x1 + 18, y1 + 92), sub, font=f_sm, fill=(71, 85, 105))
 
         # Bottom touch button
-        draw.rounded_rectangle((120, 396, 520, 458), radius=16, fill=(37, 99, 235))
-        btn_txt = "一键呼叫家长"
+        in_call = self.get_active_call().get("active", False)
+        draw.rounded_rectangle((120, 396, 520, 458), radius=16, fill=(16, 185, 129) if in_call else (37, 99, 235))
+        btn_txt = "呼叫中 · 请直接说话..." if in_call else "一键呼叫家长"
         bb = draw.textbbox((0, 0), btn_txt, font=f_btn)
         draw.text(((640 - (bb[2] - bb[0])) // 2, 412), btn_txt, font=f_btn, fill=(255, 255, 255))
 
@@ -534,14 +549,27 @@ class CameraService:
         return "/dev/input/event1" if os.path.exists("/dev/input/event1") else None
 
     def _touch_wake_loop(self) -> None:
-        """Listen directly to touchscreen evdev for double-tap wake in screensaver or off mode."""
+        """Listen directly to evdev BTN_TOUCH + ABS_MT for:
+        - Screensaver: 4-way swipe (>=60px) or double-tap to wake into system; single tap on call button to call parent.
+        - Screen off: double-tap (within 0.8s) or swipe (>=80px) to wake into system.
+        """
         dev = self._find_touch_input()
         if not dev:
             return
         fmt = "llHHi"
         ev_size = struct.calcsize(fmt)
+        touch_down = False
         last_tap_ts = 0.0
-        last_down_ts = 0.0
+        start_x, start_y = -1, -1
+        cur_x, cur_y = -1, -1
+        swiped = False
+
+        def _trigger_wake(reason: str) -> None:
+            self._waking_screen = True
+            print(f"[TouchWake] {reason} -> waking system launcher...", flush=True)
+            self.cfg.set_value("screen_mode", "normal")
+            threading.Thread(target=self.apply_screen_mode, args=("normal",), daemon=True).start()
+
         while not self._stop.is_set():
             try:
                 with open(dev, "rb") as fp:
@@ -550,28 +578,58 @@ class CameraService:
                         if not raw or len(raw) < ev_size:
                             break
                         _sec, _usec, etype, ecode, evalue = struct.unpack(fmt, raw)
-                        # Detect finger-down via BTN_TOUCH (1, 330, 1) or ABS_MT_TRACKING_ID (3, 57, >=0)
-                        is_down = (etype == 1 and ecode == 330 and evalue == 1) or (etype == 3 and ecode == 57 and evalue >= 0)
-                        if not is_down:
+                        if etype == 3:  # EV_ABS
+                            if ecode in (0, 53):
+                                cur_x = evalue
+                                if touch_down and start_x < 0:
+                                    start_x = evalue
+                            elif ecode in (1, 54):
+                                cur_y = evalue
+                                if touch_down and start_y < 0:
+                                    start_y = evalue
+                            if touch_down and not swiped and start_x >= 0 and start_y >= 0:
+                                smode = self.cfg.get().get("screen_mode", "normal")
+                                if smode in ("screensaver", "off") and not self._waking_screen:
+                                    thresh = 60 if smode == "screensaver" else 80
+                                    if abs(cur_x - start_x) >= thresh or abs(cur_y - start_y) >= thresh:
+                                        swiped = True
+                                        last_tap_ts = 0.0
+                                        _trigger_wake(f"Swipe in {smode} (dx={cur_x - start_x}, dy={cur_y - start_y})")
                             continue
-                        now = time.time()
-                        # Debounce BTN_TOUCH + ABS_MT_TRACKING_ID firing together in the same touch frame
-                        if now - last_down_ts < 0.08:
-                            continue
-                        last_down_ts = now
-                        smode = self.cfg.get().get("screen_mode", "normal")
-                        if smode not in ("screensaver", "off") or self._waking_screen:
-                            last_tap_ts = 0.0
-                            continue
-                        if 0.08 <= (now - last_tap_ts) <= 0.65:
-                            # Double-tap confirmed -> wake into MaixCAM2 system desktop!
-                            last_tap_ts = 0.0
-                            self._waking_screen = True
-                            self.cfg.set_value("screen_mode", "normal")
-                            threading.Thread(target=self.apply_screen_mode, args=("normal",), daemon=True).start()
-                        else:
-                            last_tap_ts = now
+
+                        if etype == 1 and ecode == 330:  # BTN_TOUCH
+                            if evalue == 1 and not touch_down:
+                                touch_down = True
+                                swiped = False
+                                start_x, start_y = -1, -1
+                                cur_x, cur_y = -1, -1
+                                now = time.time()
+                                smode = self.cfg.get().get("screen_mode", "normal")
+                                if smode not in ("screensaver", "off") or self._waking_screen:
+                                    last_tap_ts = 0.0
+                                    continue
+                                if 0.08 <= (now - last_tap_ts) <= 0.80:
+                                    last_tap_ts = 0.0
+                                    swiped = True
+                                    _trigger_wake(f"Double-tap in {smode}")
+                                else:
+                                    last_tap_ts = now
+                            elif evalue == 0 and touch_down:
+                                touch_down = False
+                                smode = self.cfg.get().get("screen_mode", "normal")
+                                if not swiped and smode == "screensaver" and not self._waking_screen and self._ts is not None:
+                                    # Clean single tap -> check if user tapped the bottom "一键呼叫家长" button
+                                    dx = abs(cur_x - start_x) if (start_x >= 0 and cur_x >= 0) else 0
+                                    dy = abs(cur_y - start_y) if (start_y >= 0 and cur_y >= 0) else 0
+                                    if dx < 35 and dy < 35:
+                                        try:
+                                            tx, ty, _p = self._ts.read()
+                                            if ty >= 370 and 100 <= tx <= 540:
+                                                threading.Thread(target=self.trigger_doorbell_call, daemon=True).start()
+                                        except Exception:
+                                            pass
             except Exception:
+                touch_down = False
                 self._stop.wait(1.0)
 
     def apply_screen_mode(self, screen_mode: str) -> Dict[str, Any]:
@@ -613,11 +671,14 @@ class CameraService:
             duty = bright * 1000
             if self._disp is not None:
                 cmd = (
-                    "sleep 0.15; systemctl stop pineguard; sleep 0.5; "
+                    "sleep 0.15; rm -f /tmp/run_app.txt; systemctl stop pineguard; sleep 0.5; "
                     "systemctl reset-failed launcher 2>/dev/null; "
-                    "systemctl restart launcher; sleep 2.2; "
-                    f"echo 1 > /sys/class/pwm/pwmchip0/pwm3/enable; sleep 0.05; "
-                    f"echo {duty} > /sys/class/pwm/pwmchip0/pwm3/duty_cycle; "
+                    "systemctl restart launcher; sleep 1.8; "
+                    f"echo 1 > /sys/class/pwm/pwmchip0/pwm3/enable 2>/dev/null; sleep 0.05; "
+                    f"echo {duty} > /sys/class/pwm/pwmchip0/pwm3/duty_cycle 2>/dev/null; "
+                    "sleep 1.5; "
+                    f"echo 1 > /sys/class/pwm/pwmchip0/pwm3/enable 2>/dev/null; sleep 0.05; "
+                    f"echo {duty} > /sys/class/pwm/pwmchip0/pwm3/duty_cycle 2>/dev/null; "
                     "systemctl start pineguard"
                 )
                 subprocess.Popen(

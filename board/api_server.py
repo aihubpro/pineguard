@@ -271,6 +271,7 @@ def make_handler(ctx: PineGuardContext):
                         "recording_sec": ctx.cam.recording_seconds(),
                         "audio_recording": ctx.cam.is_audio_recording(),
                         "audio_recording_sec": ctx.cam.audio_recording_seconds(),
+                        "active_call": ctx.cam.get_active_call(),
                         "sd_card": ctx.storage.detect_sd_card(),
                         "memory": _read_mem_mb(),
                         "disk_total_gb": round(disk.total / (1024 ** 3), 1),
@@ -1032,6 +1033,10 @@ def make_handler(ctx: PineGuardContext):
 
             if path == "/api/v1/doorbell/call":
                 self._send_json(200, ctx.cam.trigger_doorbell_call())
+                return
+
+            if path == "/api/v1/doorbell/hangup":
+                self._send_json(200, ctx.cam.hangup_doorbell_call())
                 return
 
             if path == "/api/v1/vision/analyze":

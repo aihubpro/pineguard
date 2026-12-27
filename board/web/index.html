@@ -1288,7 +1288,7 @@ label{display:block;font-size:12.5px;font-weight:600;color:var(--text-2);margin:
               <div class="sys-sec-hd"><div class="sys-sec-title">屏幕显示</div></div>
               <label style="margin-top:0">屏幕亮度：<b id="brightVal">50%</b></label>
               <input type="range" id="brightRng" min="0" max="100" value="50" oninput="document.getElementById('brightVal').textContent=this.value+'%'" onchange="setBrightness(this.value)" style="padding:0;accent-color:var(--primary)">
-              <label style="margin-top:14px">显示模式 <span class="small" style="font-weight:400">（双击屏幕任意位置即可唤醒进入系统）</span></label>
+              <label style="margin-top:14px">显示模式 <span class="small" style="font-weight:400">（屏保四向滑动解锁 · 熄屏双击唤醒）</span></label>
               <div class="row" style="margin-top:6px">
                 <button class="btn" id="scrSaver" onclick="setScreenMode('screensaver')">屏保</button>
                 <button class="btn" id="scrOff" onclick="setScreenMode('off')">熄屏</button>
@@ -1443,6 +1443,20 @@ label{display:block;font-size:12.5px;font-weight:600;color:var(--text-2);margin:
     <div class="row" style="margin-top:16px;justify-content:flex-end">
       <button class="btn" onclick="closeModals()">取消</button>
       <button class="btn primary" onclick="submitAddDevice()">添加</button>
+    </div>
+  </div>
+</div>
+
+<!-- INCOMING DOORBELL CALL BANNER -->
+<div id="callBanner" class="modal-mask hidden">
+  <div class="modal-card" style="max-width:420px;text-align:center">
+    <div style="font-size:38px;margin-bottom:8px">📞</div>
+    <div style="font-size:18px;font-weight:800;margin-bottom:6px">门口一键呼叫家长</div>
+    <div class="small" style="margin-bottom:14px">门口屏幕发起了实时通话请求，点击接听即可开启视频画面与双向语音对话</div>
+    <img id="callSnapImg" class="hidden" style="width:100%;max-height:200px;object-fit:cover;border-radius:10px;margin-bottom:14px;border:1px solid var(--border)">
+    <div class="row" style="justify-content:center;gap:12px">
+      <button class="btn soft-red" style="flex:1;justify-content:center" onclick="hangupCall()">挂断</button>
+      <button class="btn success" style="flex:1;justify-content:center" onclick="answerCall()">接听实时对话</button>
     </div>
   </div>
 </div>
@@ -1647,6 +1661,7 @@ async function refreshAll(){
   }
   const ab=document.getElementById('armToggleBtn');
   if(ab){ ab.textContent=h.armed?'看护中':'已暂停'; ab.className=h.armed?'btn success':'btn'; }
+  checkIncomingCall(h.active_call);
   const st=h.storage_targets||{};
   const dgT=st.doorguard||st.default||['emmc'];
   const ocrT=st.ocr||st.default||['emmc'];
@@ -1696,7 +1711,7 @@ async function setScreenMode(sm){
   try{
     const d=await api('/api/v1/audio/mode',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({audio_mode:HEALTH.audio_mode||'silent',screen_mode:sm})});
     HEALTH.screen_mode=d.screen_mode||sm;
-    toast(sm==='screensaver'?'已切至屏保（双击屏幕可唤醒）':'已熄屏（双击屏幕可唤醒）');
+    toast(sm==='screensaver'?'已切至屏保（四向滑动解锁进入系统）':'已熄屏（双击屏幕唤醒进入系统）');
   }catch(e){
     toast('切换失败，请重试');
   }
@@ -2864,6 +2879,34 @@ async function saveCity(){
   toast(`天气城市已切换为 ${city}`); refreshAll();
 }
 
+let LAST_CALL_ID=0;
+function checkIncomingCall(call){
+  const box=document.getElementById('callBanner');
+  if(!box) return;
+  if(call && call.active && call.event_id && call.event_id!==LAST_CALL_ID){
+    LAST_CALL_ID=call.event_id;
+    const img=document.getElementById('callSnapImg');
+    if(call.snapshot && img){ img.src='/api/v1/media/snapshots/'+call.snapshot; img.classList.remove('hidden'); }
+    box.classList.remove('hidden');
+  }else if(!call || !call.active){
+    box.classList.add('hidden');
+  }
+}
+function answerCall(){
+  document.getElementById('callBanner')?.classList.add('hidden');
+  go('doorguard');
+  setTimeout(()=>{
+    if(!CAM_ON) toggleCamPreview(true);
+    if(!LISTEN_ON) toggleListen(true);
+    toast('已接听！可听门口声音，按住「按住对讲」或发文字即可实时回复');
+  }, 250);
+}
+async function hangupCall(){
+  document.getElementById('callBanner')?.classList.add('hidden');
+  if(LISTEN_ON) toggleListen(false);
+  await api('/api/v1/doorbell/hangup',{method:'POST'}).catch(()=>{});
+  toast('已挂断通话');
+}
 async function initApp(){
   try{
     const me=await api('/api/v1/auth/me');
@@ -2871,7 +2914,13 @@ async function initApp(){
     document.getElementById('topUserName').textContent=u;
   }catch(e){}
   await refreshAll();
-  setInterval(()=>{ if(!document.getElementById('p-dashboard').classList.contains('hidden') || REC_ON) refreshAll(); }, 3000);
+  setInterval(()=>{
+    if(!document.getElementById('p-dashboard').classList.contains('hidden') || REC_ON){
+      refreshAll();
+    }else{
+      fetch('/api/v1/health').then(r=>r.json()).then(h=>{ HEALTH=h; checkIncomingCall(h.active_call); }).catch(()=>{});
+    }
+  }, 2500);
 }
 
 initTheme();
